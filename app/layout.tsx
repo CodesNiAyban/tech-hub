@@ -16,12 +16,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`
   },
   description: siteConfig.description,
-  icons: [
-    {
-      url: "/logo.svg",
-      href: "logo.svg"
-    }
-  ]
+  icons: { icon: "/logo.svg" }
 };
 
 export default function RootLayout({
@@ -39,7 +34,7 @@ export default function RootLayout({
       }}
       publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}
     >
-      <html lang="en">
+      <html lang="en" suppressHydrationWarning>
         <body className={inter.className}>
           {children}
         </body>

@@ -1,9 +1,7 @@
 import { z } from "zod";
 
 const notOnlyWhitespace = (message: string) =>
-  z.string().regex(/^\S.*\S$/i, {
-    message: message,
-  });
+  z.string().trim().min(1, message);
 
 export const titleSchema = z.object({
   title: notOnlyWhitespace("Title is required and cannot be whitespace only").max(100, {

@@ -76,12 +76,10 @@ export const ChapterQuiz = ({
     createQuiz(data, {
       onError: (error) => {
         setShowLoader(false);
-        if (error instanceof AxiosError) {
-          console.error("Error response:", error.response);
-          if (error.response?.status === 500) {
-            toast.error("An error occurred, please try again later.");
-          }
-        }
+        const status = error instanceof AxiosError ? error.response?.status : undefined;
+        toast.error(status === 400
+          ? "This lesson needs updated quiz settings. Please contact the instructor."
+          : "Could not generate a quiz. Please try again.");
       },
       onSuccess: ({ gameId }: { gameId: string }) => {
         setFinishedLoading(true);
