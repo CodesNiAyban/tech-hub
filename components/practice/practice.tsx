@@ -100,7 +100,7 @@ export function Practice() {
               <Sparkles className="text-orange-500" size={23}/>
               <h2 className="text-xl font-bold tracking-tight">AI quiz generator</h2>
             </div>
-            <p className="mt-1.5 text-sm text-stone-600">3 multiple-choice questions · No login</p>
+            <p className="mt-1.5 text-sm text-stone-600">Pick a topic and try 3 multiple-choice questions.</p>
             <fieldset disabled={pending} className="mt-6">
               <label className="text-sm font-semibold" htmlFor="topic">Topic</label>
               <div className="relative mt-2">
@@ -147,7 +147,7 @@ export function Practice() {
         <div className="flex items-center gap-2.5"><Zap size={22} className="fill-orange-400 text-orange-500"/>
           <h2 className="text-xl font-bold tracking-tight">Ready to play</h2>
         </div>
-        <p className="mt-1.5 text-sm text-stone-600">Quick quizzes with no cooldown.</p>
+        <p className="mt-1.5 text-sm text-stone-600">Choose a quiz and see how you do.</p>
         <div className="mt-3.5 divide-y divide-stone-100">
           {presets.map((preset, i) => {
             const { Icon, color } = icons[i];
