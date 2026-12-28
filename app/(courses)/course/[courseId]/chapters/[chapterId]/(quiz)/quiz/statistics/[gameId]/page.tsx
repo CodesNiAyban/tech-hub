@@ -27,21 +27,11 @@ const Statistics = async ({ params }: Props) => {
         return redirect("/sign-in");
     }
 
-    const userSubscription = await db.stripeCustomer.findUnique({
-        where: {
-            userId: userId,
-        },
-    });
-
-    if ((userSubscription && userSubscription.subscription === "null") || !userSubscription) {
-        return redirect("/pricing");
-    }
-
     const game = await db.chapterQuiz.findUnique({
-        where: { id: gameId },
+        where: { id: gameId, userId, chapterId },
         include: { questions: true },
     });
-    if (!game) {
+    if (!game?.questions.length) {
         return redirect(`/course/${courseId}/chapters/${chapterId}`);
     }
 

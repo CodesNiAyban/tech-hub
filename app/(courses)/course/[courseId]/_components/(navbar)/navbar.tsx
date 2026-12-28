@@ -1,10 +1,10 @@
-import { CourseProgress } from "@/components/course-progress"
+import Link from "next/link"
 import { ModeToggle } from "@/components/theme-button"
 import { Button } from "@/components/ui/button"
 import { ClerkLoaded, ClerkLoading, SignedIn, SignedOut, UserButton } from "@clerk/nextjs"
 import { Chapter, Course, UserProgress } from "@prisma/client"
 import {
-    Link,
+
     Loader2
 } from "lucide-react"
 import CourseMobileSidebar from "../(sidebar)/course-mobile-sidebar"

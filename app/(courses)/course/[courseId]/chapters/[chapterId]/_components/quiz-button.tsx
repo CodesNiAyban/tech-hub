@@ -101,9 +101,7 @@ export const ChapterQuiz = ({
     await onSubmit(formData);
   };
 
-  createForm.watch((value) => {
-    console.log("Watched value:", value);
-  });
+
 
   if (showLoader) {
     return <LoadingQuestions finished={finishedLoading} />;

@@ -37,7 +37,7 @@ export const EditChapterAccessForm = ({
     const form = useForm<z.infer<typeof accessSchema>>({
         resolver: zodResolver(accessSchema),
         defaultValues: {
-            subscription: initialData.subscription || ""
+            subscription: initialData.subscription || "null"
         },
     });
 

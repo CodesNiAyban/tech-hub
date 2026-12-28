@@ -34,11 +34,11 @@ export const ChapterAccess = ({
                 </div>
                 <div className="border bg-muted/40 rounded-md p-2 px-3">
                     <div className="font-medium flex items-center">
-                        <p className={cn("text-sm",
+                        <div className={cn("text-sm",
                             !initialData.subscription && "font-medium text-sm text-muted-foreground italic",
                             initialData.subscription !== null && "font-medium text-sm text-muted-foreground italic"
                         )}>
-                            {initialData.subscription === "null" ? (
+                            {!initialData.subscription || initialData.subscription === "null" ? (
                                 <>This chapter is <Badge variant="muted" className="ml-1 mr-1">FREE</Badge> for preview </>
                             ) : (
                                 <>
@@ -51,7 +51,7 @@ export const ChapterAccess = ({
                                     }
                                 </>
                             )}
-                        </p>
+                        </div>
                     </div>
                 </div>
             </div>

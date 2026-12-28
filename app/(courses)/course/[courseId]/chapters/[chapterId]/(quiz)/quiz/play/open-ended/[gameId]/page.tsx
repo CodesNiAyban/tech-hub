@@ -14,7 +14,7 @@ const MCQPage = async ({ params: routeParams }: { params: Promise<{ courseId: st
 
     const game = await db.chapterQuiz.findUnique({
         where: {
-            id: params.gameId,
+            id: params.gameId, userId, chapterId: params.chapterId,
         },
         include: {
             questions: {
@@ -29,7 +29,7 @@ const MCQPage = async ({ params: routeParams }: { params: Promise<{ courseId: st
 
     console.log("GAME_TYPE: " + game + game?.gameType);
 
-    if (!game || game.gameType === "mcq") {
+    if (!game?.questions.length || game.gameType === "mcq") {
         return redirect(`/course/${params.courseId}/chapters/${params.chapterId}`);
     }
 

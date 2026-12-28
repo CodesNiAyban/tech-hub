@@ -14,7 +14,7 @@ const MCQPage = async ({ params: routeParams }: { params: Promise<{ gameId: stri
 
     const game = await db.game.findUnique({
         where: {
-            id: params.gameId
+            id: params.gameId, userId
         },
         include: {
             questions: {
@@ -27,7 +27,7 @@ const MCQPage = async ({ params: routeParams }: { params: Promise<{ gameId: stri
         },
     });
 
-    if (!game || game.gameType === "open_ended") {
+    if (!game?.questions.length || game.gameType === "open_ended") {
         return redirect("/quiz");
     }
 

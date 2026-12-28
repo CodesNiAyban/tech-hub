@@ -1,3 +1,4 @@
+import { plan } from "@/lib/subscription";
 import { buttonVariants } from "@/components/ui/button";
 import db from "@/lib/db";
 import { auth } from "@clerk/nextjs/server";
@@ -31,16 +32,16 @@ const Statistics = async ({ params }: Props) => {
         },
     });
 
-    if ((userSubscription && userSubscription.subscription === "null") || !userSubscription) {
+    if (!plan(userSubscription)) {
         return redirect("/pricing");
     }
 
     const game = await db.game.findUnique({
-        where: { id: gameId },
+        where: { id: gameId, userId },
         include: { questions: true },
     });
 
-    if (!game) {
+    if (!game?.questions.length) {
         return redirect("/ai-quiz");
     }
 

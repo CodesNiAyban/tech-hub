@@ -37,22 +37,15 @@ export const CourseProgressButton = ({
         }
       );
 
-      if (!isCompleted && !nextChapterId) {
-        confetti.onOpen();
-      }
-
+      await toast.promise(response, {
+        loading: "Updating progress...",
+        success: <b>Progress updated</b>,
+        error: <b>Could not complete. Please try again.</b>,
+      });
+      if (!isCompleted && !nextChapterId) confetti.onOpen();
       if (!isCompleted && nextChapterId) {
         router.push(`/course/${courseId}/chapters/${nextChapterId}`);
       }
-      
-      toast.promise(
-        response,
-        {
-          loading: 'Finishing Chapter...',
-          success: <b>Progress updated</b>,
-          error: <b>Could not complete. Please try again.</b>,
-        }
-      );
       router.refresh();
     } catch {
       toast.error("Something went wrong");
