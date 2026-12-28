@@ -18,7 +18,7 @@ export const CourseSidebar = async ({
     course,
     progressCount,
 }: CourseSideBarProps) => {
-    const { userId } = auth();
+    const { userId } = await auth();
 
     if (!userId) {
         return redirect("/sign-in");

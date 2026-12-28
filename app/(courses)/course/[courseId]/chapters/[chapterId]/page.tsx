@@ -23,11 +23,12 @@ import { HistoryDialog } from "./_components/history-dialog";
 export const maxDuration = 60;
 
 const ChapterIdPage = async ({
-    params,
+    params: routeParams,
 }: {
-    params: { courseId: string; chapterId: string };
+    params: Promise<{ courseId: string; chapterId: string }>;
 }) => {
-    const { userId } = auth();
+    const params = await routeParams;
+    const { userId } = await auth();
 
     if (!userId) {
         return redirect("/");
@@ -59,7 +60,7 @@ const ChapterIdPage = async ({
             chapterId: params.chapterId,
             courseId: params.courseId,
         }),
-        clerkClient.users.getUserList(),
+        (await clerkClient()).users.getUserList(),
         db.comments.findMany({
             where: {
                 chapterId: params.chapterId,

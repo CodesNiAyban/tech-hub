@@ -3,8 +3,8 @@ import { createUploadthing, type FileRouter } from "uploadthing/next";
 
 const f = createUploadthing();
 
-const handleAuth = () => {
-    const { userId } = clerkAuth(); // Use clerkAuth instead of auth
+const handleAuth = async () => {
+    const { userId } = await clerkAuth(); // Use clerkAuth instead of auth
     if (!userId) throw new Error("Unathorized");
     return { userId };
 }

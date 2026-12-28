@@ -4,10 +4,11 @@ import { NextResponse } from "next/server";
 
 export async function PUT(
     req: Request,
-    { params }: { params: { courseId: string } }
+    { params: routeParams }: { params: Promise<{ courseId: string }> }
 ) {
+    const params = await routeParams;
     try {
-        const { userId } = auth();
+        const { userId } = await auth();
 
         if (!userId) {
             return new NextResponse("Unauthorized", { status: 401 });
@@ -66,10 +67,11 @@ export async function PUT(
 
 export async function DELETE(
     req: Request,
-    { params }: { params: { courseId: string } }
+    { params: routeParams }: { params: Promise<{ courseId: string }> }
 ) {
+    const params = await routeParams;
     try {
-        const { userId } = auth();
+        const { userId } = await auth();
 
         const courseId = params.courseId; // Ensure courseId is properly extracted
 

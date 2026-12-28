@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
 
 export const SideBar = async () => {
-  const { userId } = auth();
+  const { userId } = await auth();
 
   let userSubscription;
   if (userId) {

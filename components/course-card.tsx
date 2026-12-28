@@ -88,7 +88,7 @@ export const CourseCard = async ({
     totalRatings,
     isEnrolled
 }: CourseCardProps) => {
-    const user = JSON.parse(JSON.stringify(await clerkClient.users.getUser(userId)));
+    const user = JSON.parse(JSON.stringify(await (await clerkClient()).users.getUser(userId)));
 
     return (
         <HoverCard>

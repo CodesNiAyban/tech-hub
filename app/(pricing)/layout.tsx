@@ -9,12 +9,10 @@ import { ToastProvider } from "@/components/providers/toaster-provider";
 
 const CourseLayout = async ({
     children,
-    params,
 }: {
     children: React.ReactNode;
-    params: { courseId: string };
 }) => {
-    const { userId } = auth();
+    const { userId } = await auth();
 
     if (!userId) {
         return redirect("/sign-in");

@@ -12,13 +12,14 @@ import TimeTakenCard from "../_components/time-taken-card";
 import QuestionsList from "../_components/questions-list";
 import LevelCard from "../_components/level-card";
 type Props = {
-    params: {
+    params: Promise<{
         gameId: string;
-    };
+    }>;
 };
 
-const Statistics = async ({ params: { gameId } }: Props) => {
-    const { userId } = auth();
+const Statistics = async ({ params }: Props) => {
+    const { gameId } = await params;
+    const { userId } = await auth();
 
     if (!userId) {
         return redirect("/sign-in");

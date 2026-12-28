@@ -8,8 +8,9 @@ import {
 } from '@tanstack/react-query';
 import { QueryProvider } from "@/components/providers/query-provider";
 
-const MCQPage = async ({ params }: { params: { gameId: string } }) => {
-    const { userId } = auth();
+const MCQPage = async ({ params: routeParams }: { params: Promise<{ gameId: string }> }) => {
+    const params = await routeParams;
+    const { userId } = await auth();
 
     if (!userId) {
         return redirect("/sign-in");

@@ -2,9 +2,10 @@ import { NextResponse } from "next/server";
 import db from "@/lib/db";
 import { auth } from "@clerk/nextjs/server";
 
-export async function PATCH(req: Request, { params }: { params: { courseId: string; chapterId: string } }) {
+export async function PATCH(req: Request, { params: routeParams }: { params: Promise<{ courseId: string; chapterId: string }> }) {
+    const params = await routeParams;
     try {
-        const { userId } = auth();
+        const { userId } = await auth();
         const { comment, parentId } = await req.json();
 
         if (!userId) {

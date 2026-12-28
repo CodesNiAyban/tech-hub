@@ -6,10 +6,11 @@ import { ZodError } from "zod";
 
 export async function PATCH(
     req: Request,
-    { params }: { params: { courseId: string; chapterId: string } }
+    { params: routeParams }: { params: Promise<{ courseId: string; chapterId: string }> }
 ) {
+    const params = await routeParams;
     try {
-        const { userId } = auth();
+        const { userId } = await auth();
 
         if (!userId) {
             return new NextResponse("Unauthorized", { status: 401 });

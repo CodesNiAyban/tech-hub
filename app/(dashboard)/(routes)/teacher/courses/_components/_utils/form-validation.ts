@@ -90,7 +90,7 @@ export const quizCreationSchema = z.object({
       message: "Topic must be at most 50 characters long",
     }),
   type: z.enum(["mcq", "open_ended"]),
-  amount: z.number().min(1).max(10),
+  amount: z.number().int().min(1).max(10),
   level: z.enum(["Easy", "Medium", "Hard", "HARDCORE"]),
 });
 
@@ -120,7 +120,7 @@ export const chapterQuizSchema = z.object({
       message: "Topic must be at most 50 characters long",
     }),
   type: z.enum(["mcq", "open_ended"]),
-  amount: z.number().min(1).max(10),
+  amount: z.number().int().min(1).max(10),
   level: z.enum(["Easy", "Medium", "Hard", "HARDCORE"]),
   courseTitle: notOnlyWhitespace("Course title is required and cannot be whitespace only").max(100, {
     message: "Course title cannot exceed 100 characters",

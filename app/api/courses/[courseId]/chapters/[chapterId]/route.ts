@@ -4,7 +4,7 @@ import Mux from "@mux/mux-node";
 import { NextResponse } from "next/server";
 import { UTApi } from "uploadthing/server";
 
-export const utapi = new UTApi();
+const utapi = new UTApi();
 
 const mux = new Mux({
     tokenId: process.env.MUX_TOKEN_ID!,
@@ -13,15 +13,11 @@ const mux = new Mux({
 
 export async function DELETE(
     req: Request,
-    { params }: {
-        params: {
-            courseId: string;
-            chapterId: string
-        }
-    }
+    { params: routeParams }: { params: Promise<{ courseId: string; chapterId: string }> }
 ) {
+    const params = await routeParams;
     try {
-        const { userId } = auth();
+        const { userId } = await auth();
 
         if (!userId) {
             return new NextResponse("Unauthorized", { status: 401 });
@@ -101,10 +97,11 @@ export async function DELETE(
 
 export async function PATCH(
     req: Request,
-    { params }: { params: { courseId: string; chapterId: string } }
+    { params: routeParams }: { params: Promise<{ courseId: string; chapterId: string }> }
 ) {
+    const params = await routeParams;
     try {
-        const { userId } = auth();
+        const { userId } = await auth();
         const { courseId } = params;
         const { isPublished, ...values } = await req.json();
 

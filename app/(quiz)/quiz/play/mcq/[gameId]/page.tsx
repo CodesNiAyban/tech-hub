@@ -4,8 +4,9 @@ import db from "@/lib/db";
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 
-const MCQPage = async ({ params }: { params: { gameId: string } }) => {
-    const { userId } = auth();
+const MCQPage = async ({ params: routeParams }: { params: Promise<{ gameId: string }> }) => {
+    const params = await routeParams;
+    const { userId } = await auth();
 
     if (!userId) {
         return redirect("/sign-in");

@@ -13,14 +13,15 @@ import { ChapterModule } from "../../../_components/(course)/(chapters)/(chapter
 export const maxDuration = 60;
 
 const ChapterIdPage = async ({
-    params
+    params: routeParams
 }: {
-    params: {
+    params: Promise<{
         courseId: string;
         chapterId: string;
-    }
+    }>
 }) => {
-    const { userId } = auth();
+    const params = await routeParams;
+    const { userId } = await auth();
 
     if (!userId) {
         return redirect("/sign-in")

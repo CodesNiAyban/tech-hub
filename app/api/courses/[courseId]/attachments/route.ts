@@ -3,14 +3,15 @@ import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import { UTApi } from "uploadthing/server";
 
-export const utapi = new UTApi();
+const utapi = new UTApi();
 
 export async function POST(
     req: Request,
-    { params }: { params: { courseId: string } }
+    { params: routeParams }: { params: Promise<{ courseId: string }> }
 ) {
+    const params = await routeParams;
     try {
-        const { userId } = auth();
+        const { userId } = await auth();
         const { url, name } = await req.json();
 
         if (!userId) {

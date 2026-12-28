@@ -12,11 +12,12 @@ import { CourseActions } from "../../_components/course-actions";
 export const maxDuration = 60;
 
 const CourseIdPage = async ({
-    params
+    params: routeParams
 }: {
-    params: { courseId: string }
+    params: Promise<{ courseId: string }>
 }) => {
-    const { userId } = auth();
+    const params = await routeParams;
+    const { userId } = await auth();
 
     if (!userId) {
         return redirect("/sign-in")

@@ -3,13 +3,13 @@ import { NextResponse } from "next/server";
 
 export async function DELETE() {
     try {
-        const { userId } = auth();
+        const { userId } = await auth();
 
         if (!userId) {
             return new NextResponse("Unauthorized", { status: 401 });
         }
 
-        const deleted = await clerkClient.users.deleteUser(userId);
+        const deleted = await (await clerkClient()).users.deleteUser(userId);
 
         return NextResponse.json({ deleted });
     } catch (error) {

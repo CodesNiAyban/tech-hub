@@ -13,14 +13,14 @@ export const metadata = {
 }
 
 interface BrowseProps {
-    searchParams: {
+    searchParams: Promise<{
         title: string;
         categoryId: string;
-    };
+    }>;
 }
 
 const Browse = async ({ searchParams }: BrowseProps) => {
-    let { userId } = auth();
+    let { userId } = await auth();
 
     if (!userId) {
         userId = "";
@@ -34,7 +34,7 @@ const Browse = async ({ searchParams }: BrowseProps) => {
 
     const courses = await getCourses({
         userId: userId,
-        ...searchParams,
+        ...await searchParams,
     });
 
     const userSubscription = await db.stripeCustomer.findUnique({

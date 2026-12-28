@@ -7,8 +7,9 @@ import db from "@/lib/db";
 
 export async function POST(
   req: Request,
-  { params }: { params: { courseId: string } }
+  { params: routeParams }: { params: Promise<{ courseId: string }> }
 ) {
+    const params = await routeParams;
   try {
     const user = await currentUser();
 

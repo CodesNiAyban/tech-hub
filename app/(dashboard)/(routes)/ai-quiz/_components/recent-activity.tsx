@@ -6,7 +6,7 @@ import HistoryComponent from "./histories";
 import db from "@/lib/db";
 
 export const RecentActivityCard = async () => {
-    const { userId } = auth();
+    const { userId } = await auth();
     if (!userId) {
         return redirect("/sign-in");
     }

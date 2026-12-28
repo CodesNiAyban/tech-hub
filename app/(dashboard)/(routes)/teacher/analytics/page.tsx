@@ -9,15 +9,15 @@ export const maxDuration = 60;
 
 // Define the type for params
 type AnalyticsPageParams = {
-  searchParams: { search?: string };
+  searchParams: Promise<{ search?: string }>;
 };
 
 const AnalyticsPage = async (params: AnalyticsPageParams) => {
-  if (!checkRole("admin")) {
+  if (!await checkRole("admin")) {
     redirect("/");
   }
 
-  const { userId } = auth();
+  const { userId } = await auth();
 
   if (!userId) {
     return redirect("/sign-in");

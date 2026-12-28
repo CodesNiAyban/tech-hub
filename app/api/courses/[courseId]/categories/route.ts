@@ -4,10 +4,11 @@ import { NextResponse } from "next/server";
 
 export async function PATCH(
     req: Request,
-    { params }: { params: { courseId: string } }
+    { params: routeParams }: { params: Promise<{ courseId: string }> }
 ) {
+    const params = await routeParams;
     try {
-        const { userId } = auth();
+        const { userId } = await auth();
         const { courseId } = params;
         const values = await req.json();
         console.log("[FIASDILK]", values)

@@ -18,7 +18,7 @@ import { redirect } from "next/navigation"
 import { Badge } from "@/components/ui/badge"
 
 export const DashboardNavBar = async () => {
-    const { userId } = auth();
+    const { userId } = await auth();
 
     let userSubscription;
     if (userId) {

@@ -12,12 +12,13 @@ export const maxDuration = 60;
 
 const CourseLayout = async ({
     children,
-    params,
+    params: routeParams,
 }: {
     children: React.ReactNode;
-    params: { courseId: string };
+    params: Promise<{ courseId: string }>;
 }) => {
-    const { userId } = auth();
+    const params = await routeParams;
+    const { userId } = await auth();
 
     if (!userId) {
         return redirect("/sign-in");

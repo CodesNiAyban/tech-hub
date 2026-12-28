@@ -18,8 +18,9 @@ interface ExtendedPurchase extends Purchase {
     course: Course;
 }
 
-const CourseUsers = async ({ params }: { params: { courseId: string } }) => {
-    const { userId } = auth();
+const CourseUsers = async ({ params: routeParams }: { params: Promise<{ courseId: string }> }) => {
+    const params = await routeParams;
+    const { userId } = await auth();
 
     if (!userId) {
         return redirect("/sign-in");
@@ -42,7 +43,7 @@ const CourseUsers = async ({ params }: { params: { courseId: string } }) => {
                     }
                 }
             }),
-            clerkClient.users.getUserList(),
+            (await clerkClient()).users.getUserList(),
         ]);
 
         if (!course) {

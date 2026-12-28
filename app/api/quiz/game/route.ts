@@ -1,8 +1,7 @@
 import { endGameSchema, quizCreationSchema } from "@/app/(dashboard)/(routes)/teacher/courses/_components/_utils/form-validation";
 import db from "@/lib/db";
-import { strict_output } from "@/lib/gpt";
 import { auth } from "@clerk/nextjs/server";
-import axios from "axios";
+import { generateQuestions } from "@/lib/quiz-generator";
 import { NextResponse } from "next/server"
 import { ZodError } from "zod";
 
@@ -10,94 +9,30 @@ export async function POST(
     req: Request,
 ) {
     try {
-        const { userId } = auth();
+        const { userId } = await auth();
 
         if (!userId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }
 
-        const body = await req.json();
-        const { amount, topic, type, level } = quizCreationSchema.parse(body);
-
-        const [game, topicCount, { data }] = await Promise.all([
-            await db.game.create({
-                data: {
-                    gameType: type,
-                    userId: userId,
-                    topic,
-                    level,
-                },
-            }),
-            await db.topic_count.upsert({
-                where: {
-                    topic,
-                },
-                create: {
-                    topic,
-                    count: 1,
-                },
-                update: {
-                    count: {
-                        increment: 1,
-                    },
-                },
-            }),
-            await axios.post(
-                `${process.env.NEXT_PUBLIC_APP_URL as string}/api/quiz/questions`,
-                {
-                    amount,
-                    topic,
-                    type,
-                    level,
-                }
-            ),
-        ]);
-
-        if (type === "mcq") {
-            type mcqQuestion = {
-                question: string;
-                answer: string;
-                option1: string;
-                option2: string;
-                option3: string;
-            };
-
-            const manyData = data.questions.map((question: mcqQuestion) => {
-                // mix up the options lol
-                const options = [
-                    question.option1,
-                    question.option2,
-                    question.option3,
-                    question.answer,
-                ].sort(() => Math.random() - 0.5);
-                return {
-                    question: question.question,
-                    answer: question.answer,
-                    options: JSON.stringify(options),
-                    gameId: game.id,
-                    questionType: "mcq",
-                };
-            });
-
-            await db.question.createMany({
-                data: manyData,
-            });
-        } else if (type === "open_ended") {
-            type openQuestion = {
-                question: string;
-                answer: string;
-            };
-            await db.question.createMany({
-                data: data.questions.map((question: openQuestion) => {
-                    return {
-                        question: question.question,
-                        answer: question.answer,
-                        gameId: game.id,
-                        questionType: "open_ended",
-                    };
-                }),
-            });
+        const input = quizCreationSchema.parse(await req.json());
+        const { topic, type, level } = input;
+        const customer = await db.stripeCustomer.findUnique({ where: { userId } });
+        if (!customer?.subscription || customer.subscription === "null") {
+            return NextResponse.json({ error: "Subscription required" }, { status: 403 });
         }
+        const questions = await generateQuestions(input);
+        const game = await db.game.create({
+            data: {
+                gameType: type, userId, topic, level,
+                questions: { createMany: { data: questions } },
+            },
+        });
+        await db.topic_count.upsert({
+            where: { topic },
+            create: { topic, count: 1 },
+            update: { count: { increment: 1 } },
+        }).catch(() => console.warn("Could not update quiz topic count"));
 
         return NextResponse.json({ gameId: game.id }, { status: 200 });
     } catch (error) {
@@ -119,7 +54,7 @@ export async function PUT(
     req: Request,
 ) {
     try {
-        const { userId } = auth();
+        const { userId } = await auth();
 
         if (!userId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

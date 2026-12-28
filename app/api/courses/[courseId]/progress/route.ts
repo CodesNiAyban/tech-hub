@@ -9,10 +9,11 @@ interface ProgressData {
 
 export async function DELETE(
     req: Request,
-    { params }: { params: { courseId: string } }
+    { params: routeParams }: { params: Promise<{ courseId: string }> }
 ) {
+    const params = await routeParams;
     try {
-        const { userId } = auth();
+        const { userId } = await auth();
         const { unenrolledUserId } = await req.json(); // Assuming 'others' contains the progress data to keep
 
         const courseId = params.courseId; // Ensure courseId is properly extracted

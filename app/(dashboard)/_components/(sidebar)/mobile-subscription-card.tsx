@@ -5,7 +5,7 @@ import { auth } from "@clerk/nextjs/server";
 import Link from "next/link";
 
 export const MobileSubscriptionCard = async () => {
-    const { userId } = auth();
+    const { userId } = await auth();
 
     let userSubscription;
     if (userId) {

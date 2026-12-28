@@ -1,0 +1,32 @@
+[
+  {
+    "question": "Which SQL clause is used to filter rows based on a condition?",
+    "answer": "WHERE",
+    "options": [
+      "GROUP BY",
+      "ORDER BY",
+      "SELECT",
+      "WHERE"
+    ]
+  },
+  {
+    "question": "What is the primary purpose of the ORDER BY clause?",
+    "answer": "Sort the result set",
+    "options": [
+      "Sort the result set",
+      "Join two tables",
+      "Select database names",
+      "Filter specific rows"
+    ]
+  },
+  {
+    "question": "Which part of a SQL query lists the columns to be displayed?",
+    "answer": "SELECT",
+    "options": [
+      "SELECT",
+      "FROM",
+      "WHERE",
+      "LIMIT"
+    ]
+  }
+]

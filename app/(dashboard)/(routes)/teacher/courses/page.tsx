@@ -8,7 +8,7 @@ import { DataTable } from "./_components/data-table";
 export const maxDuration = 60;
 
 const Courses = async () => {
-  const { userId } = auth();
+  const { userId } = await auth();
 
   if (!userId) {
     return redirect("/sign-in");
@@ -53,7 +53,7 @@ const Courses = async () => {
         userId,
       },
     }),
-    clerkClient.users.getUserList()
+    (await clerkClient()).users.getUserList()
   ]);
 
   if (!subscription || subscription.subscription === "null" || subscription.subscription === "BASIC") {

@@ -5,8 +5,9 @@ import { redirect } from "next/navigation";
 
 export const maxDuration = 60;
 
-const CourseIdPage = async ({ params }: { params: { courseId: string } }) => {
-  const { userId } = auth();
+const CourseIdPage = async ({ params: routeParams }: { params: Promise<{ courseId: string }> }) => {
+    const params = await routeParams;
+  const { userId } = await auth();
 
   if (!userId) {
     return redirect("/");

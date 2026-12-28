@@ -2,9 +2,10 @@ import { NextResponse } from "next/server";
 import db from "@/lib/db";
 import { auth } from "@clerk/nextjs/server";
 
-export async function PUT(req: Request, { params }: { params: { courseId: string; chapterId: string; commentId: string } }) {
+export async function PUT(req: Request, { params: routeParams }: { params: Promise<{ courseId: string; chapterId: string; commentId: string }> }) {
+    const params = await routeParams;
     try {
-        const { userId } = auth();
+        const { userId } = await auth();
         const { comment } = await req.json();
 
         if (!userId) {
@@ -37,9 +38,10 @@ export async function PUT(req: Request, { params }: { params: { courseId: string
     }
 }
 
-export async function DELETE(req: Request, { params }: { params: { courseId: string; chapterId: string; commentId: string } }) {
+export async function DELETE(req: Request, { params: routeParams }: { params: Promise<{ courseId: string; chapterId: string; commentId: string }> }) {
+    const params = await routeParams;
     try {
-        const { userId } = auth();
+        const { userId } = await auth();
 
         if (!userId) {
             return new NextResponse("Unauthorized", { status: 401 });
