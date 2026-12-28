@@ -1,3 +1,4 @@
+import { canTeach } from "@/lib/subscription";
 import { LogoPhone } from "@/components/logo-phone"
 import { ModeToggle } from "@/components/theme-button"
 import { Button } from "@/components/ui/button"
@@ -63,7 +64,7 @@ export const DashboardNavBar = async () => {
                 <div className="flex-1 bg-transparent"> {/* Added flex-1 class to make it take remaining space */}
                     <SearchComponent />
                 </div>
-                {(userSubscription?.subscription?.toString() === "PRO" || userSubscription?.subscription?.toString() === "LIFETIME") &&
+                {canTeach(userSubscription) &&
                     <TeacherStudentButton />
                 }
                 <ModeToggle />

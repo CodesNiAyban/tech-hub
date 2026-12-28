@@ -17,8 +17,8 @@ import { Form, FormControl, FormField, FormItem, FormMessage } from "@/component
 
 interface CommentSectionProps {
     comments: Comments[];
-    users: User[];
-    currentUser: User | undefined;
+    users: Pick<User, "id" | "username" | "imageUrl">[];
+    currentUser: Pick<User, "id"> | undefined;
     chapterId: string;
     courseId: string;
 }

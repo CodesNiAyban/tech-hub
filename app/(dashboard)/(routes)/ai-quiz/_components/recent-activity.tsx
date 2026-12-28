@@ -13,6 +13,7 @@ export const RecentActivityCard = async () => {
 
     const games_count = await db.game.count({
         where: {
+            questions: { some: {} },
             userId: userId,
         },
     });

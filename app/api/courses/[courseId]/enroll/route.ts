@@ -20,42 +20,16 @@ export async function PUT(
                 isPublished: true,
             },
             select: {
-                chapters: true,
+                chapters: { where: { isPublished: true }, orderBy: { position: "asc" }, take: 1 },
             },
         });
-
-        await db.enrollees.create({
-            data: {
-                courseId: params.courseId,
-                userId: userId,
-            },
-        });
-
-        if (!course) {
-            return new NextResponse("Course not found", { status: 404 });
-        }
-
-        const chapterId = course.chapters[0].id;
-
-        // Check if user progress already exists
-        const existingProgress = await db.userProgress.findFirst({
-            where: {
-                userId,
-                chapterId,
-            },
-        });
-
-        if (existingProgress) {
-            return new NextResponse("User progress already exists", { status: 409 });
-        }
-
-        // Create new user progress
-        await db.userProgress.create({
-            data: {
-                userId,
-                chapterId,
-            }
-        });
+        if (!course?.chapters.length) return new NextResponse("No published lesson", { status: 404 });
+        const enrollment = { courseId: params.courseId, userId };
+        const progress = { userId, chapterId: course.chapters[0].id };
+        await db.$transaction([
+            db.enrollees.upsert({ where: { userId_courseId: enrollment }, create: enrollment, update: {} }),
+            db.userProgress.upsert({ where: { userId_chapterId: progress }, create: progress, update: {} }),
+        ]);
 
         return new NextResponse("User enrolled successfully", { status: 200 });
 

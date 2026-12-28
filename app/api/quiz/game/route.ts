@@ -1,3 +1,4 @@
+import { plan } from "@/lib/subscription";
 import { endGameSchema, quizCreationSchema } from "@/app/(dashboard)/(routes)/teacher/courses/_components/_utils/form-validation";
 import db from "@/lib/db";
 import { auth } from "@clerk/nextjs/server";
@@ -18,7 +19,7 @@ export async function POST(
         const input = quizCreationSchema.parse(await req.json());
         const { topic, type, level } = input;
         const customer = await db.stripeCustomer.findUnique({ where: { userId } });
-        if (!customer?.subscription || customer.subscription === "null") {
+        if (!plan(customer)) {
             return NextResponse.json({ error: "Subscription required" }, { status: 403 });
         }
         const questions = await generateQuestions(input);
@@ -65,7 +66,7 @@ export async function PUT(
 
         const game = await db.game.findUnique({
             where: {
-                id: gameId,
+                id: gameId, userId,
             },
         });
         if (!game) {

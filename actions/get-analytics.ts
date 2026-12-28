@@ -23,10 +23,7 @@ export const getAnalytics = async (userId: string) => {
   try {
     const purchases = await db.purchase.findMany({
       where: {
-        userId: {
-          equals: userId,
-          mode: 'insensitive',
-        },
+        course: { userId },
       },
       include: {
         course: true,

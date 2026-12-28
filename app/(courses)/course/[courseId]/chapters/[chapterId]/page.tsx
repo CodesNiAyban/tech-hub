@@ -1,3 +1,4 @@
+import { canView, plan, previousComplete } from "@/lib/subscription";
 import { File } from "lucide-react";
 import { redirect } from "next/navigation";
 
@@ -8,7 +9,7 @@ import { Banner } from "@/components/banner";
 import { CourseProgress } from "@/components/course-progress";
 import { Separator } from "@/components/ui/separator";
 import db from "@/lib/db";
-import { User, auth, clerkClient } from "@clerk/nextjs/server";
+import { auth, clerkClient } from "@clerk/nextjs/server";
 import { CourseEnrollButton } from "./_components/course-purchase-button";
 import { CourseProgressButton } from "./_components/course-progress-button";
 import { VideoPlayer } from "./_components/video-player";
@@ -60,7 +61,7 @@ const ChapterIdPage = async ({
             chapterId: params.chapterId,
             courseId: params.courseId,
         }),
-        (await clerkClient()).users.getUserList(),
+        (await clerkClient()).users.getUserList({ limit: 100 }),
         db.comments.findMany({
             where: {
                 chapterId: params.chapterId,
@@ -103,63 +104,22 @@ const ChapterIdPage = async ({
         },
     });
 
-    const isLocked = (chapter: Chapter) => {
-        let unlock = false;
+    const entitled = canView(chapter.subscription, plan(user), !!purchase || course.price === 0);
+    const locked = !entitled || !previousComplete(course.chapters, chapter.id);
 
-        // Check all previous chapters completion status and subscription requirement
-        for (let i = 1; i <= chapter.position; i++) {
-            if (user) {
-                if (course.price === 0 ||
-                    purchase ||
-                    (user.subscription === "PRO" || user.subscription === "LIFETIME") ||
-                    (user.subscription === chapter.subscription) ||
-                    ((chapter.subscription === "null" || chapter.subscription === null || !chapter.subscription) && (user.subscription === "null" || user.subscription === null || !user.subscription))
-                ) {
-                    if (chapter.position === 1) return false
-
-                    const prevChapter = course.chapters[i - 1];
-
-                    // Fetch user progress for the previous chapter
-                    const userProgress = prevChapter.userProgress?.find(
-                        (progress) => progress.userId === userId
-                    );
-
-                    // If the previous chapter is not completed, lock the next chapter
-                    if (userProgress?.isCompleted) return false;
-
-                    // If the previous chapter is locked and doesn't match the subscription, lock the next chapter
-                    if (prevChapter.subscription !== user.subscription && prevChapter.subscription !== "null") {
-                        return true;
-                    }
-
-                    // If previous chapter is completed and meets conditions, unlock subsequent chapters
-                    if (userProgress?.isCompleted) {
-                        unlock = true;
-                    }
-                } else {
-                    return true
-                }
-            } else {
-                return true;
-            }
-        }
-
-        return !unlock;
-    };
-
-    const users: User[] = JSON.parse(JSON.stringify(userResponse.data));
+    const users = userResponse.data.map(({ id, username, imageUrl }) => ({ id, username, imageUrl }));
     const currentUser = users.find(user => user.id === userId);
-    const completeOnEnd = !isLocked(chapter);
+    const completeOnEnd = !locked;
 
     return (
         <div>
             {userProgress?.isCompleted && (
                 <Banner variant="success" label="You already completed this chapter." />
             )}
-            {isLocked(chapter) && (
+            {locked && (
                 <Banner
                     variant="warning"
-                    label={`You need to be subscribed to TechHub ${chapter.subscription} or purchase this course to watch this chapter`}
+                    label={entitled ? "Complete the previous lesson to continue." : `You need to be subscribed to TechHub ${chapter.subscription} or purchase this course to watch this chapter`}
                 />
             )}
             <div className="flex flex-col max-w-4xl mx-auto pb-20">
@@ -169,15 +129,16 @@ const ChapterIdPage = async ({
                         title={chapter.title}
                         courseId={params.courseId}
                         nextChapterId={nextChapter?.id}
-                        playbackId={muxData?.playbackId!}
-                        isLocked={isLocked(chapter)}
+                        playbackId={locked ? null : muxData?.playbackId}
+                        source={locked ? null : chapter.videoUrl}
+                        isLocked={locked}
                         completeOnEnd={completeOnEnd}
                     />
                 </div>
                 <div>
                     <div className="p-4 flex flex-col md:flex-row items-center justify-between">
                         <h2 className="text-2xl font-semibold mb-2">{chapter.title}</h2>
-                        {isLocked(chapter) ? (
+                        {locked ? !entitled && (
                             <div className="flex items-center justify-center gap-x-2">
                                 <Button size='sm' asChild>
                                     <Link href={`/pricing`}>
@@ -188,7 +149,7 @@ const ChapterIdPage = async ({
                             </div>
                         ) : (
                             <div className="flex items-center justify-center gap-x-2">
-                                {chapter.quiz &&
+                                {chapter.quiz && quiz &&
                                     <>
                                         {quizzes.length > 0 &&
                                             <HistoryDialog
@@ -227,7 +188,7 @@ const ChapterIdPage = async ({
                     <div>
                         <Preview value={chapter.description!} />
                     </div>
-                    {chapter.pdfUrl && (
+                    {!locked && chapter.pdfUrl && (
                         <iframe
                             src={chapter.pdfUrl}
                             width="100%"
@@ -235,7 +196,7 @@ const ChapterIdPage = async ({
                             className="border rounded-md"
                         />
                     )}
-                    {!!attachments.length && (
+                    {!locked && !!attachments.length && (
                         <>
                             <div className="p-4">
                                 Attachments

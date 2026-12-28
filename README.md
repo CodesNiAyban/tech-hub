@@ -31,7 +31,11 @@ Use Node.js 22 and npm. Install dependencies with `npm ci`. The postinstall scri
 | Stripe | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` |
 | Video and uploads | `MUX_TOKEN_ID`, `MUX_TOKEN_SECRET`, `UPLOADTHING_APP_ID`, `UPLOADTHING_SECRET` |
 
-For an empty development database, review [the schema](prisma/schema.prisma) and run `npx prisma db push` against that empty database only. The historical migration covers only part of the current schema. Existing deployments need a schema comparison before any migration. The guest quota needs only the [additive table migration](prisma/migrations/20261229010000_guest_quiz/migration.sql). Configure subscription prices in the database for checkout.
+For an empty development database, review [the schema](prisma/schema.prisma) and run `npx prisma db push` against that empty database only. The historical migration covers only part of the current schema. Existing deployments need a schema comparison before any migration. The guest quota and annual checkout use the 2026 migrations. Configure one USD price in SubscriptionPrices for each Basic and Pro interval (month and year) and a single one_time Lifetime price. Use the matching Stripe product and price IDs. The server checks the selected price against Stripe before checkout.
+
+## Demo lessons
+
+The course player prefers Mux and falls back to the chapter video URL. The short, silent MP4 lessons under public/lessons have matching written exercises. These files are public samples. Keep private paid media in a service with access controls. The private demonstration account is separate from the public quiz and has no administrator role.
 
 Run `npm run dev` for local development or `npm run build` followed by `npm start` for a production build. Configure Clerk and Stripe webhooks at `/api/webhooks/clerk` and `/api/webhooks/stripe`.
 

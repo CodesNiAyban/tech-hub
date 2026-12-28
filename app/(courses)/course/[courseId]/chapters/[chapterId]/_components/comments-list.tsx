@@ -32,10 +32,10 @@ interface Comment {
 
 interface CommentListProps {
     comments: Comment[];
-    users: User[];
+    users: Pick<User, "id" | "username" | "imageUrl">[];
     chapterId: string;
     courseId: string;
-    currentUser: User | undefined;
+    currentUser: Pick<User, "id"> | undefined;
 }
 
 const CommentList = ({ comments, users, chapterId, courseId, currentUser }: CommentListProps) => {

@@ -1,5 +1,5 @@
 import db from "@/lib/db";
-import { stripe } from "@/lib/stripe";
+import { ensureCustomer } from "@/lib/billing";
 import { WebhookEvent } from "@clerk/nextjs/server";
 import Mux from "@mux/mux-node";
 import { headers } from 'next/headers';
@@ -32,8 +32,7 @@ export async function POST(req: Request) {
     }
 
     // Get the body
-    const payload = await req.json()
-    const body = JSON.stringify(payload);
+    const body = await req.text();
 
     // Create a new Svix instance with your secret.
     const wh = new Webhook(CLERK_WEBHOOK_SECRET);
@@ -57,34 +56,8 @@ export async function POST(req: Request) {
 
     switch (eventType) {
         case "user.created": {
-            let stripeCustomer = await db.stripeCustomer.findUnique({
-                where: {
-                    userId: evt.data.id,
-                },
-                select: {
-                    stripeCustomerId: true,
-                },
-            });
-
-            if (!stripeCustomer) {
-                const email = evt.data.email_addresses[0]?.email_address;
-                if (!email) {
-                    return new Response('Error: No email address found', {
-                        status: 400
-                    });
-                }
-
-                const customer = await stripe.customers.create({
-                    email: evt.data.email_addresses[0]?.email_address,
-                });
-
-                stripeCustomer = await db.stripeCustomer.create({
-                    data: {
-                        userId: evt.data.id!,
-                        stripeCustomerId: customer.id,
-                    },
-                });
-            }
+            const primary = evt.data.email_addresses.find(a => a.id === evt.data.primary_email_address_id);
+            await ensureCustomer(evt.data.id, primary?.email_address);
             break;
         }
         case "user.deleted": {

@@ -1,3 +1,5 @@
+import { canView, plan, previousComplete } from "@/lib/subscription";
+import { getChapter } from "@/actions/get-chapter";
 import { chapterQuizSchema, endGameSchema } from "@/app/(dashboard)/(routes)/teacher/courses/_components/_utils/form-validation";
 import db from "@/lib/db";
 import { generateQuestions } from "@/lib/quiz-generator";
@@ -21,6 +23,14 @@ export async function POST(
             where: { userId_courseId: { userId, courseId } },
         });
         if (!enrollment) return NextResponse.json({ error: "Enrollment required" }, { status: 403 });
+        const [{ chapter: lesson, course, purchase }, customer] = await Promise.all([
+            getChapter({ userId, courseId, chapterId }),
+            db.stripeCustomer.findUnique({ where: { userId } }),
+        ]);
+        if (!lesson?.quiz || !course || !canView(lesson.subscription, plan(customer), !!purchase || course.price === 0)
+            || !previousComplete(course.chapters, chapterId)) {
+            return NextResponse.json({ error: "Quiz locked" }, { status: 403 });
+        }
         const settings = await db.quizSetting.findFirst({
             where: { chapterId, chapter: { courseId } },
             include: { chapter: { include: { course: true } } },
@@ -67,7 +77,7 @@ export async function PUT(
 
         const game = await db.chapterQuiz.findUnique({
             where: {
-                id: gameId,
+                id: gameId, userId,
             },
         });
         if (!game) {
@@ -82,7 +92,7 @@ export async function PUT(
         }
         await db.chapterQuiz.update({
             where: {
-                id: gameId,
+                id: gameId, userId,
             },
             data: {
                 updatedAt: new Date(),

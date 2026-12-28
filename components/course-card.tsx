@@ -1,3 +1,4 @@
+import { cache } from "react";
 import {
     Avatar,
     AvatarFallback,
@@ -19,6 +20,11 @@ import { formatPrice } from "@/lib/format";
 import { CourseProgress } from "./course-progress";
 import { Enrollees, SubscriptionType } from "@prisma/client";
 import { CourseModal } from "./modals/course-modal";
+
+const getAuthor = cache(async (id: string) => {
+    const { imageUrl, firstName, lastName, username } = await (await clerkClient()).users.getUser(id);
+    return { imageUrl, firstName, lastName, username };
+});
 
 interface CourseCardProps {
     id: string;
@@ -88,7 +94,7 @@ export const CourseCard = async ({
     totalRatings,
     isEnrolled
 }: CourseCardProps) => {
-    const user = JSON.parse(JSON.stringify(await (await clerkClient()).users.getUser(userId)));
+    const user = await getAuthor(userId);
 
     return (
         <HoverCard>

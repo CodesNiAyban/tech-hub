@@ -32,6 +32,7 @@ export const getChapter = async ({
                     id: true,
                     price: true,
                     chapters: {
+                        where: { isPublished: true },
                         select: {
                             id: true,
                             position: true,
@@ -62,6 +63,7 @@ export const getChapter = async ({
             db.chapter.findUnique({
                 where: {
                     id: chapterId,
+                    courseId,
                     isPublished: true,
                 },
             }),
@@ -87,8 +89,8 @@ export const getChapter = async ({
         let attachments: Attachment[] = [];
         let nextChapter: Chapter | null = null;
 
-        // Fetch additional data if the chapter requires subscription or the user has purchased the course
-        if (chapter.subscription || purchase) {
+        // Access is checked by the server page before media is passed to the player.
+        {
             const [fetchedAttachments, fetchedMuxData, fetchedNextChapter] = await Promise.all([
                 db.attachment.findMany({
                     where: {

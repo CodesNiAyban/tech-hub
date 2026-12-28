@@ -1,6 +1,6 @@
 import db from "@/lib/db";
 import { stripe } from "@/lib/stripe";
-import { SubscriptionType } from "@prisma/client";
+
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
@@ -27,20 +27,13 @@ export async function POST(req: Request) {
         switch (event.type) {
             case "checkout.session.completed":
                 const session = event.data.object as Stripe.Checkout.Session;
-                if (session.mode === "payment") {
+                if (session.mode === "payment" && session.payment_status === "paid") {
                     if (session.metadata && session.metadata.type === "course") {
-                        await db.purchase.create({
-                            data: {
-                                courseId: session.metadata.courseId,
-                                userId: session.metadata.userId,
-                            },
-                        });
-                        await db.enrollees.create({
-                            data: {
-                                courseId: session.metadata.courseId,
-                                userId: session.metadata.userId,
-                            }
-                        });
+                        const key = { courseId: session.metadata.courseId, userId: session.metadata.userId };
+                        await db.$transaction([
+                            db.purchase.upsert({ where: { userId_courseId: key }, create: key, update: {} }),
+                            db.enrollees.upsert({ where: { userId_courseId: key }, create: key, update: {} }),
+                        ]);
                     } else if (session.metadata && session.metadata.type === "lifetime") {
                         await db.stripeCustomer.update({
                             where: {
@@ -55,80 +48,27 @@ export async function POST(req: Request) {
                 }
                 break;
             case "customer.subscription.created":
-                subscription = event.data.object as Stripe.Subscription;
-
-                if (subscription.metadata.type === "basic") {
-                    await db.stripeCustomer.update({
-                        where: {
-                            userId: subscription.metadata.userId,
-                        },
-                        data: {
-                            status: "ACTIVE",
-                            subscription: "BASIC",
-                        },
-                    });
-                } else if (subscription.metadata.type === "pro") {
-                    await db.stripeCustomer.update({
-                        where: {
-                            userId: subscription.metadata.userId,
-                        },
-                        data: {
-                            status: "ACTIVE",
-                            subscription: "PRO",
-                        },
-                    });
-                }
-                break;
             case "customer.subscription.updated":
-                subscription = event.data.object;
-                if (subscription.cancel_at_period_end) {
-                    await db.stripeCustomer.update({
-                        where: {
-                            userId: subscription.metadata.userId,
-                        },
-                        data: {
-                            status: "CANCELLED",
-                        },
-                    })
-                } else {
-                    await db.stripeCustomer.update({
-                        where: {
-                            userId: subscription.metadata.userId,
-                        },
-                        data: {
-                            status: "ACTIVE",
-                        },
-                    })
-                }
-
-                break;
-            case "customer.subscription.deleted":
-                subscription = event.data.object as Stripe.Subscription;
-
-                await db.stripeCustomer.update({
-                    where: {
-                        userId: subscription.metadata.userId,
-                    },
-                    data: {
-                        status: "INACTIVE",
-                        subscription: null,
-                        package: "",
-                    },
-                });
-                break;
             case "customer.subscription.resumed":
-                subscription = event.data.object as Stripe.Subscription;
-
-                await db.stripeCustomer.update({
-                    where: {
-                        userId: subscription.metadata.userId,
-                    },
+            case "customer.subscription.deleted": {
+                // Read the current state so a delayed event cannot reinstate an old plan.
+                subscription = await stripe.subscriptions.retrieve(event.data.object.id);
+                const { userId, type } = subscription.metadata;
+                if (!userId || (type !== "basic" && type !== "pro")) break;
+                const stripeCustomerId = typeof subscription.customer === "string"
+                    ? subscription.customer : subscription.customer.id;
+                const active = ["active", "trialing"].includes(subscription.status);
+                await db.stripeCustomer.updateMany({
+                    where: { userId, stripeCustomerId, OR: [
+                        { subscription: null }, { subscription: { not: "LIFETIME" } },
+                    ] },
                     data: {
-                        status: "ACTIVE",
-                        subscription: subscription.metadata.type.toString().toUpperCase() as SubscriptionType,
+                        subscription: active ? (type === "basic" ? "BASIC" : "PRO") : null,
+                        status: !active ? "INACTIVE" : subscription.cancel_at_period_end ? "CANCELLED" : "ACTIVE",
                     },
                 });
                 break;
+            }
             default:
                 return new NextResponse(
                     `Webhook Error: Unhandled Event type ${event.type}`,
@@ -137,7 +77,7 @@ export async function POST(req: Request) {
         }
         return new NextResponse("Success", { status: 200 });
     } catch (error: any) {
-        console.log(error);
+        console.error("Stripe event processing failed", event.type);
         return new NextResponse("Failed", { status: 500 });
     }
 }

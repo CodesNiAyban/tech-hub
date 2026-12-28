@@ -1,5 +1,6 @@
+import { canTeach } from "@/lib/subscription";
 import db from "@/lib/db";
-import { auth, clerkClient } from "@clerk/nextjs/server";
+import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import { CreateCourseDialog } from "../_components/create-course";
 import { columns } from "./_components/course-columns";
@@ -14,7 +15,7 @@ const Courses = async () => {
     return redirect("/sign-in");
   }
 
-  const [courses, subscription, userResponse] = await Promise.all([
+  const [courses, subscription] = await Promise.all([
     db.course.findMany({
       where: {
         userId,
@@ -53,11 +54,11 @@ const Courses = async () => {
         userId,
       },
     }),
-    (await clerkClient()).users.getUserList()
+
   ]);
 
-  if (!subscription || subscription.subscription === "null" || subscription.subscription === "BASIC") {
-    return redirect("/sign-in");
+  if (!canTeach(subscription)) {
+    return redirect("/pricing");
   }
 
   const data = await Promise.all(courses.map(async (course) => {

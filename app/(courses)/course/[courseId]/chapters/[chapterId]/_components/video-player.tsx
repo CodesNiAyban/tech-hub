@@ -1,17 +1,18 @@
 "use client";
 
 import axios from "axios";
-import MuxPlayer from "@mux/mux-player-react";
-import { useState } from "react";
+import { LessonVideo } from "@/components/lesson-video";
+
 import { toast } from "react-hot-toast";
 import { useRouter } from "next/navigation";
-import { Loader2, Lock } from "lucide-react";
+import { Lock } from "lucide-react";
 
-import { cn } from "@/lib/utils";
+
 import { useConfettiStore } from "@/hooks/use-confetti-store";
 
 interface VideoPlayerProps {
-    playbackId: string;
+    playbackId?: string | null;
+    source?: string | null;
     courseId: string;
     chapterId: string;
     nextChapterId?: string;
@@ -22,6 +23,7 @@ interface VideoPlayerProps {
 
 export const VideoPlayer = ({
     playbackId,
+    source,
     courseId,
     chapterId,
     nextChapterId,
@@ -29,7 +31,7 @@ export const VideoPlayer = ({
     completeOnEnd,
     title,
 }: VideoPlayerProps) => {
-    const [isReady, setIsReady] = useState(false);
+
     const router = useRouter();
     const confetti = useConfettiStore();
 
@@ -55,6 +57,7 @@ export const VideoPlayer = ({
                         error: <b>Could not complete. Please try again.</b>,
                     }
                 );
+                await response;
                 router.refresh();
 
                 if (nextChapterId) {
@@ -68,11 +71,6 @@ export const VideoPlayer = ({
 
     return (
         <div className="relative aspect-video">
-            {!isReady && !isLocked && (
-                <div className="absolute inset-0 flex items-center justify-center bg-primary">
-                    <Loader2 className="h-8 w-8 animate-spin text-secondary" />
-                </div>
-            )}
             {isLocked && (
                 <div className="absolute inset-0 flex items-center justify-center dark:bg-slate-600 bg-slate-200 flex-col gap-y-2 text-secondary">
                     <Lock className="h-8 w-8 text-primary" />
@@ -80,14 +78,7 @@ export const VideoPlayer = ({
                 </div>
             )}
             {!isLocked && (
-                <MuxPlayer
-                    title={title}
-                    className={cn(!isReady && "hidden")}
-                    onCanPlay={() => setIsReady(true)}
-                    onEnded={onEnd}
-                    autoPlay
-                    playbackId={playbackId}
-                />
+                <LessonVideo key={chapterId} playbackId={playbackId} source={source} title={title} onEnded={onEnd} />
             )}
         </div>
     );

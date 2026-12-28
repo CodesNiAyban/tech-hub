@@ -1,3 +1,4 @@
+import { plan } from "@/lib/subscription";
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import { TakeAQuizCard } from "./_components/take-quiz-card";
@@ -23,7 +24,7 @@ const AIQuizPage = async () => {
         },
     });
 
-    if ((userSubscription && userSubscription.subscription === "null") || !userSubscription) {
+    if (!plan(userSubscription)) {
         return redirect("/pricing");
     }
 

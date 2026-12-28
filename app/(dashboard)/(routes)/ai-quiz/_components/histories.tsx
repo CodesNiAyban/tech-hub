@@ -16,6 +16,7 @@ const HistoryComponent = async ({ limit, userId }: Props) => {
     const games = await db.game.findMany({
         take: limit,
         where: {
+            questions: { some: {} },
             userId: userId!,
         },
         orderBy: {

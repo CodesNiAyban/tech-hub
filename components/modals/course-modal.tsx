@@ -36,7 +36,7 @@ interface CourseModalProps {
     }[];
     createdAt: Date;
     userId: string;
-    user: User;
+    user: Pick<User, "username">;
     isPurchased: boolean;
     userSubscription: string;
     averageRating: number | null | undefined;
@@ -123,45 +123,19 @@ export const CourseModal = ({
 
     const handlePlay = async () => {
         try {
-            // If user is Pro, Lifetime or has purchased the course, allow access to all chapters
-            if (userSubscription === "PRO" || userSubscription === "LIFETIME" || isPurchased || price === 0) {
-                // Enroll the user if they haven't started the course yet
-                if (progress === null && !isEnrolled) {
-                    const response = toast.promise(
-                        enroll(),
-                        {
-                            loading: "Enrolling...",
-                            error: "An error occurred, please try again later.",
-                            success: "User Enrolled to Course!"
-                        });
-                }
-                router.push(`/course/${courseId}`);
+            const accessible = isPurchased || price === 0 || userSubscription === "PRO" ||
+                userSubscription === "LIFETIME" || chapters.some(c =>
+                    !c.subscription || c.subscription === "null" || c.subscription === userSubscription);
+            if (!accessible) {
+                toast.error("A subscription or course purchase is required.");
                 return;
             }
-
-            // Check if there are chapters available for Basic or null subscription
-            const accessibleChapters = chapters.filter(chapter =>
-                chapter.subscription && (chapter.subscription === userSubscription) || (chapter.subscription === "null"));
-
-            if (accessibleChapters.length === 0) {
-                if (userSubscription === "BASIC") {
-                    toast.error("You must have PRO or LIFETIME subscription or purchased the course to access");
-                } else {
-                    toast.error("You must have BASIC, PRO or LIFETIME subscription or purchased the course to access");
-                }
-
-                return;
+            if (!isEnrolled) {
+                await toast.promise(enroll(), {
+                    loading: "Enrolling...", error: "Enrollment failed", success: "Enrolled!",
+                });
             } else {
-                // Enroll the user if they haven't started the course yet
-                if (progress === null && !isEnrolled) {
-                    const response = toast.promise(
-                        enroll(),
-                        {
-                            loading: "Enrolling...",
-                            error: "An error occurred, please try again later.",
-                            success: "User Enrolled to Course!"
-                        });
-                }
+                router.push(`/course/${courseId}`);
             }
             setIsOpen(false);
         } catch (error) {

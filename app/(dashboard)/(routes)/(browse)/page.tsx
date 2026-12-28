@@ -1,3 +1,4 @@
+import { plan } from "@/lib/subscription";
 
 import { getCourses } from "@/actions/get-courses";
 import { CoursesList } from "@/components/courses-list";
@@ -46,7 +47,7 @@ const Browse = async ({ searchParams }: BrowseProps) => {
             <div className="mt-10 flex-1 flex flex-col p-3">
                 <SubscriptionSuccess user={userSubscription} />
                 <Categories items={categories} />
-                <CoursesList items={courses} currentUserId={userId} userSubscription={userSubscription?.subscription || "null"} />
+                <CoursesList items={courses} currentUserId={userId} userSubscription={plan(userSubscription) || "null"} />
             </div>
         </>
     );

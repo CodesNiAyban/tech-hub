@@ -1,6 +1,8 @@
 import { getAnalytics } from "@/actions/get-analytics";
 import { checkRole } from "@/lib/role";
-import { auth, clerkClient } from "@clerk/nextjs/server";
+import db from "@/lib/db";
+import { canTeach } from "@/lib/subscription";
+import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import { Chart } from "./_components/chart";
 import { DataCard } from "./_components/data-card";
@@ -13,15 +15,15 @@ type AnalyticsPageParams = {
 };
 
 const AnalyticsPage = async (params: AnalyticsPageParams) => {
-  if (!await checkRole("admin")) {
-    redirect("/");
-  }
+
 
   const { userId } = await auth();
 
   if (!userId) {
     return redirect("/sign-in");
   }
+
+  if (!canTeach(await db.stripeCustomer.findUnique({ where: { userId } })) && !await checkRole("admin")) redirect("/pricing");
 
   const { data, totalRevenue, totalSales } = await getAnalytics(userId);
 

@@ -18,7 +18,7 @@ export async function POST(
         const body = await req.json();
         const { questionId, userInput } = checkAnswerSchema.parse(body);
         const question = await db.chapterQuestion.findUnique({
-            where: { id: questionId },
+            where: { id: questionId, game: { userId } },
         });
 
         if (!question) {

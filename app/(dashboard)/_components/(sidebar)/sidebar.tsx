@@ -25,7 +25,7 @@ export const SideBar = async () => {
       <div className="flex h-full max-h-screen flex-col gap-2">
         <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
           <Logo />
-          {userSubscription?.subscription?.toString() !== "null" && (
+          {userSubscription?.subscription && userSubscription.subscription !== "null" && (
             <Badge className="ml-1 text-xs xl:block lg:hidden md:hidden sm:hidden" variant="outline">
               <Link href="/pricing">{userSubscription?.subscription === "LIFETIME" ? "LT" : userSubscription?.subscription ? userSubscription?.subscription : "FREE"}</Link>
             </Badge>

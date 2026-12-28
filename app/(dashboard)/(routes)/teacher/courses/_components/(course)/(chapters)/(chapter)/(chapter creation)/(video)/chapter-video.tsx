@@ -2,7 +2,7 @@ import { Chapter, MuxData } from "@prisma/client";
 import { Video } from "lucide-react";
 import Image from "next/image";
 import { EditVideoDialog } from "./set-video-dialog";
-import MuxPlayer from "@mux/mux-player-react"
+import { LessonVideo } from "@/components/lesson-video";
 import { DeleteVideoDialog } from "./delete-video-dialog";
 
 interface ChapterVideoProps {
@@ -43,7 +43,7 @@ export const ChapterVideo = ({
                     <>
                         <DeleteVideoDialog courseId={courseId} chapterId={chapterId} />
                         <div className="relative aspect-video mt-2">
-                            <MuxPlayer
+                            <LessonVideo title={initialData.title} source={initialData.videoUrl}
                                 playbackId={initialData?.muxData?.playbackId || ""}
                             />
                         </div>

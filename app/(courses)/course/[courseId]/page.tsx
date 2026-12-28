@@ -21,7 +21,7 @@ const CourseIdPage = async ({ params: routeParams }: { params: Promise<{ courseI
       chapters: {
         where: { isPublished: true },
         orderBy: {
-          createdAt: "asc",
+          position: "asc",
         },
       },
       enrollee: {
@@ -32,7 +32,7 @@ const CourseIdPage = async ({ params: routeParams }: { params: Promise<{ courseI
     },
   });
 
-  if (!course) {
+  if (!course?.chapters.length) {
     return redirect("/");
   }
 

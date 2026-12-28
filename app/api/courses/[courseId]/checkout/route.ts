@@ -1,3 +1,4 @@
+import { ensureCustomer } from "@/lib/billing";
 import Stripe from "stripe";
 
 import { NextResponse } from "next/server";
@@ -55,34 +56,10 @@ export async function POST(
       },
     ];
 
-    let stripeCustomer = await db.stripeCustomer.findUnique({
-      where: {
-        userId: user.id,
-      },
-      select: {
-        stripeCustomerId: true,
-      },
-    });
-
-    if (!stripeCustomer) {
-      const customer = await stripe.customers.create({
-        email: user.emailAddresses[0].emailAddress,
-      });
-
-      stripeCustomer = await db.stripeCustomer.create({
-        data: {
-          userId: user.id,
-          stripeCustomerId: customer.id,
-        },
-      });
-    }
-
-    if (stripeCustomer.stripeCustomerId === null) {
-      return new NextResponse("No stripe ID", { status: 400 });
-    }
+    const customer = await ensureCustomer(user.id, user.primaryEmailAddress?.emailAddress);
 
     const session = await stripe.checkout.sessions.create({
-      customer: stripeCustomer.stripeCustomerId ,
+      customer,
       line_items,
       mode: "payment",
       success_url: `${process.env.NEXT_PUBLIC_APP_URL}/course/${params.courseId}?success=1`,

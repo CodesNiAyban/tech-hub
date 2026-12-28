@@ -54,11 +54,11 @@ export async function PATCH(req: Request) {
                 userId: user.id,
             },
             data: {
-                status: "INACTIVE",
+                status: "CANCELLED",
             },
         });
 
-        return new NextResponse("Subscription cancelled", { status: 200 });
+        return new NextResponse("Cancellation scheduled", { status: 200 });
     } catch (error) {
         console.log("[CANCEL_SUBSCRIPTION]", error);
         return new NextResponse("Internal Error", { status: 500 });

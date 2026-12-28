@@ -73,6 +73,7 @@ export const getCourses = async ({
                     },
                     select: {
                         id: true,
+                        userId: true,
                     },
                 },
                 ratings: {
@@ -101,10 +102,7 @@ export const getCourses = async ({
                 return {
                     ...course,
                     progress: progressPercentage,
-                    purchases: course.purchases.map(purchase => ({
-                        ...purchase,
-                        userId: userId || "",
-                    })),
+
                     averageRating: averageRating,
                     totalRatings: totalRatings,
                 };
