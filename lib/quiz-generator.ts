@@ -15,7 +15,7 @@ const text = z.string().trim().min(1).max(500);
 const question = z.object({ question: text, answer: text });
 const multipleChoice = question.extend({ distractors: z.array(text).length(3) });
 
-export async function generateQuestions(input: QuizInput) {
+export async function generateQuestions(input: QuizInput, guest = false) {
   const key = process.env.GROQ_API_KEY;
   if (!key) throw new Error("Missing GROQ_API_KEY");
   const mcq = input.type === "mcq";
@@ -23,7 +23,7 @@ export async function generateQuestions(input: QuizInput) {
     questions: z.array(mcq ? multipleChoice : question).length(input.amount),
   });
   const signal = AbortSignal.timeout(45000);
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt = 0; attempt < (guest ? 1 : 2); attempt++) {
     const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
       signal,
@@ -36,7 +36,7 @@ export async function generateQuestions(input: QuizInput) {
         model: "qwen/qwen3.8-27b",
         reasoning_effort: "none",
         response_format: { type: "json_object" },
-        max_completion_tokens: 3500,
+        max_completion_tokens: guest ? 900 : 3500,
         messages: [
           {
             role: "system",

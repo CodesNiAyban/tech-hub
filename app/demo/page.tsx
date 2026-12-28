@@ -22,7 +22,7 @@ export default function Demo() {
   return (
     <main className="min-h-screen bg-slate-950 px-5 pb-12 text-slate-100">
       <header className="mx-auto flex max-w-5xl items-center justify-between border-b border-slate-800 py-6">
-        <div className="flex items-center gap-2 text-xl font-bold"><BookOpen className="text-orange-400" />TechHub</div>
+        <Link href="/" className="flex items-center gap-2 text-xl font-bold"><BookOpen className="text-orange-400" />TechHub</Link>
         <Link className="text-sm hover:underline" href="/sign-in">Sign in &rarr;</Link>
       </header>
       <div className="mx-auto grid max-w-5xl gap-8 py-10 md:grid-cols-[2fr_3fr] md:py-20">

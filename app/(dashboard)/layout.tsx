@@ -5,17 +5,19 @@ import { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
 import DashboardNavBar from "./_components/(navbar)/navbar";
 import { SideBar } from "./_components/(sidebar)/sidebar";
+import { auth } from "@clerk/nextjs/server";
 
-//TODO: Improve page, add more contents, add animations
 export const metadata: Metadata = {
     description: siteConfig.description
 };
 
-const MarketingLayout = ({
+const DashboardLayout = async ({
     children
 }: {
     children: React.ReactNode;
 }) => {
+    const { userId } = await auth();
+    if (!userId) return children;
 
     return (
         <ThemeProvider
@@ -39,6 +41,6 @@ const MarketingLayout = ({
     )
 }
 
-export default MarketingLayout;
+export default DashboardLayout;
 
 

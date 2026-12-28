@@ -15,6 +15,12 @@ datasource db {
   directUrl = env("POSTGRES_URL_NON_POOLING") // uses a direct connection
 }
 
+model GuestQuizAttempt {
+  id        Int      @id @default(autoincrement())
+  client    String
+  createdAt DateTime @default(now())
+}
+
 model Course {
   id     String @id @default(uuid())
   userId String

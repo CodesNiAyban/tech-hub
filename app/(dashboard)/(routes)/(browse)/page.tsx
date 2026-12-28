@@ -5,11 +5,12 @@ import db from "@/lib/db";
 import { auth } from "@clerk/nextjs/server";
 import { Categories } from "./_components/categories";
 import { SubscriptionSuccess } from "./_components/subscription-success";
+import { PracticeHome } from "@/components/practice/home";
 
 export const maxDuration = 60;
 
-export const metadata = {
-    title: "Browse",
+export async function generateMetadata() {
+    return { title: (await auth()).userId ? "Browse" : "AI quizzes and tech courses" };
 }
 
 interface BrowseProps {
@@ -20,11 +21,8 @@ interface BrowseProps {
 }
 
 const Browse = async ({ searchParams }: BrowseProps) => {
-    let { userId } = await auth();
-
-    if (!userId) {
-        userId = "";
-    }
+    const { userId } = await auth();
+    if (!userId) return <PracticeHome />;
 
     const categories = await db.category.findMany({
         orderBy: {
