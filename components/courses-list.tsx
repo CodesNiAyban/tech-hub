@@ -1,9 +1,8 @@
 // CoursesList.tsx
 
-import React from "react";
+import Link from "next/link";
 import { CourseCard } from "./course-card";
-import { CourseWithProgressWithCategory, getCourses } from "@/actions/get-courses";
-import { auth } from "@clerk/nextjs/server";
+import { CourseWithProgressWithCategory } from "@/actions/get-courses";
 import db from "@/lib/db";
 
 interface CoursesListProps {
@@ -64,7 +63,7 @@ export const CoursesList = async ({ items, userSubscription, currentUserId }: Co
                     <div className="flex flex-col items-center gap-1 text-center">
                         <h3 className="text-2xl font-bold tracking-tight">No Courses Found</h3>
                         <p className="text-sm text-muted-foreground">
-                            Try another topic or <a className="underline" href="/">browse all courses</a>.
+                            Try another topic or <Link className="underline" href="/">browse all courses</Link>.
                         </p>
                     </div>
                 </div>
