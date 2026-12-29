@@ -109,7 +109,7 @@ const OpenEnded = ({ game, courseId, chapterId }: Props) => {
         return (
             <div className="flex items-center justify-center min-h-[75dvh]">
                 <div className="flex flex-col items-center justify-center">
-                    <div className="px-4 py-2 mt-2 font-semibold text-white bg-green-500 rounded-md whitespace-nowrap">
+                    <div className="px-4 py-2 mt-2 font-semibold text-white bg-emerald-700 rounded-md whitespace-nowrap">
                         You Completed in{" "}
                         {formatTimeDelta(differenceInSeconds(now, game.createdAt))}
                     </div>

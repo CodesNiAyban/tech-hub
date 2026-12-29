@@ -36,7 +36,7 @@ async function Courses() {
           return (
             <Link key={course.id} href={{ pathname: "/sign-in", query: { redirect_url: "/?title=" + encodeURIComponent(title) } }} className="group flex items-center gap-3 rounded-2xl border border-stone-200 bg-white p-4 transition hover:border-orange-400 hover:-translate-y-0.5">
               <span className={`rounded-xl p-3 ${color}`}><Icon size={25}/></span>
-              <span className="text-sm font-semibold">{title}<span className="mt-1 block text-xs font-normal text-stone-500">View course</span></span>
+              <span className="text-sm font-semibold">{title}<span className="mt-1 block text-xs font-normal text-muted-foreground">View course</span></span>
               <ArrowUpRight className="ml-auto shrink-0 text-stone-400 group-hover:text-black" size={17}/>
             </Link>
           );

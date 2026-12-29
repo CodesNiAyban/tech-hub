@@ -264,10 +264,10 @@ const CommentList = ({ comments, users, chapterId, courseId, currentUser }: Comm
                             <p>{reply.comment}</p>
                         )}
                         <div className="flex justify-between items-center mt-2">
-                            <p className="text-xs text-gray-500">{formatDistanceToNow(new Date(reply.createdAt))} ago</p>
+                            <p className="text-xs text-muted-foreground">{formatDistanceToNow(new Date(reply.createdAt))} ago</p>
                             <div className="flex items-center cursor-pointer" onClick={() => handleReply(comment.id, reply)}>
-                                <CornerDownLeft className="text-blue-500 h-4 w-4" />
-                                <p className="text-blue-500 text-sm ml-1">Reply</p>
+                                <CornerDownLeft className="text-blue-700 dark:text-blue-300 h-4 w-4" />
+                                <p className="text-blue-700 dark:text-blue-300 text-sm ml-1">Reply</p>
                             </div>
                         </div>
                     </div>
@@ -398,11 +398,11 @@ const CommentList = ({ comments, users, chapterId, courseId, currentUser }: Comm
                         <div className="flex items-center space-x-4">
                             <Heart className="text-red-500 cursor-pointer" />
                             <div className="flex items-center cursor-pointer" onClick={() => handleReply(comment.id, comment)}>
-                                <MessageCircle className="text-blue-500" />
-                                <p className="text-blue-500 ml-1">Reply</p>
+                                <MessageCircle className="text-blue-700 dark:text-blue-300" />
+                                <p className="text-blue-700 dark:text-blue-300 ml-1">Reply</p>
                             </div>
                         </div>
-                        <p className="text-sm text-gray-500">{formatDistanceToNow(new Date(comment.createdAt))} ago</p>
+                        <p className="text-sm text-muted-foreground">{formatDistanceToNow(new Date(comment.createdAt))} ago</p>
                     </CardFooter>
                     <div className="p-2">
                         {comment.replies && comment.replies.length > 0 && (

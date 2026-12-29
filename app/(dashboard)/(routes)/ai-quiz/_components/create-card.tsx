@@ -13,7 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Separator } from "@/components/ui/separator";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
-import axios, { AxiosError } from "axios";
+import axios from "axios";
 import { BookOpen, CopyCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -38,8 +38,6 @@ export const CreateQuiz = ({ topic }: CreateQuizProps) => {
             const response = await axios.post("/api/quiz/game", { amount, topic, type, level });
             if (response.status !== 200) {
                 throw new Error("An error occurred, please try again later.");
-            } else {
-                toast.success("Quiz created successfully.");
             }
             return response.data;
         },
@@ -58,23 +56,14 @@ export const CreateQuiz = ({ topic }: CreateQuizProps) => {
     const onSubmit = async (data: z.infer<typeof quizCreationSchema>) => {
         setShowLoader(true);
         getQuestions(data, {
-            onError: (error) => {
+            onError: () => {
                 setShowLoader(false);
-                if (error instanceof AxiosError) {
-                    if (error.response?.status === 500) {
-                        toast.error("An error occurred, please try again later.");
-                    }
-                }
+                toast.error("Could not generate a quiz. Please try again.");
             },
             onSuccess: ({ gameId }: { gameId: string }) => {
                 setFinishedLoading(true);
-                setTimeout(() => {
-                    if (createForm.getValues("type") === "mcq") {
-                        router.push(`quiz/play/mcq/${gameId}`);
-                    } else if (createForm.getValues("type") === "open_ended") {
-                        router.push(`quiz/play/open-ended/${gameId}`);
-                    }
-                }, 2000);
+                const mode = data.type === "mcq" ? "mcq" : "open-ended";
+                router.push(`/quiz/play/${mode}/${gameId}`);
             },
         });
     };

@@ -1,14 +1,17 @@
+import Image from "next/image";
 import Link from "next/link";
 import localFont from "next/font/local";
 
 const heading = localFont({ src: "../public/fonts/CalSans-SemiBold.woff2" });
 
-export const Logo = () => (
-  <Link href="/" className="inline-flex shrink-0 items-center gap-2 rounded-md transition-opacity hover:opacity-80">
-    <svg viewBox="0 0 32 32" className="size-8" aria-hidden="true">
-      <rect width="32" height="32" rx="9" fill="#ff9b27"/>
-      <path d="M6 12L16 7l10 5-10 5zM6 17l10 5 10-5M6 22l10 5 10-5" fill="none" stroke="#211c16" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round"/>
-    </svg>
-    <span className={heading.className + " text-[22px] leading-none tracking-tight"}>TechHub</span>
-  </Link>
-);
+export function Logo({ large = false }: { large?: boolean }) {
+  return (
+    <Link href="/" aria-label="TechHub" className="inline-flex shrink-0 items-center gap-1.5 rounded-md transition-opacity hover:opacity-80">
+      <Image src="/logo.svg" alt="" width={large ? 80 : 40} height={large ? 44 : 22}
+        className={large ? "h-auto w-16 dark:drop-shadow-[0_0_1px_white] sm:w-20" : "h-auto w-8 dark:drop-shadow-[0_0_1px_white] sm:w-10"} />
+      <span className={heading.className + (large ? " text-4xl sm:text-5xl" : " text-xl")}>
+        Tech<span className="rounded-md bg-primary px-1 py-0.5 text-black">Hub</span>
+      </span>
+    </Link>
+  );
+}

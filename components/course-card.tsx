@@ -55,7 +55,7 @@ export const CourseCard = async ({
 
     const included = userSubscription === "PRO" || userSubscription === "LIFETIME" ||
         (userSubscription === "BASIC" && chapters.every(c => c.subscription !== "PRO" && c.subscription !== "LIFETIME"));
-    const access = isPurchased ? "Owned" : !price ? "Free" : included ? "Included" : formatPrice(price);
+    const needsPurchase = price > 0 && !isPurchased && !included && chapters.some(c => c.subscription && c.subscription !== "null");
 
     return (
             <CourseModal
@@ -88,7 +88,7 @@ export const CourseCard = async ({
                         </span>
                         <span className="mt-auto flex items-center gap-1.5 text-xs text-muted-foreground">
                             <BookOpen size={15} />{chaptersLength} {chaptersLength === 1 ? "lesson" : "lessons"}
-                            <span className="ml-auto font-medium text-foreground">{access}</span>
+                            {needsPurchase && <span className="ml-auto font-medium text-foreground">{formatPrice(price)}</span>}
                         </span>
                         {isEnrolled && <span className="mt-1 block">
                             <span className="flex justify-between text-xs font-medium">

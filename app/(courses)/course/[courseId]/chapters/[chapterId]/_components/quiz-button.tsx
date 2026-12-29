@@ -50,8 +50,6 @@ export const ChapterQuiz = ({
       const response = await axios.post(`/api/courses/${courseId}/chapters/${chapterId}/quiz/game`, data);
       if (response.status !== 200) {
         throw new Error("An error occurred, please try again later.");
-      } else {
-        toast.success("Quiz created successfully.");
       }
       return response.data;
     },
@@ -83,13 +81,8 @@ export const ChapterQuiz = ({
       },
       onSuccess: ({ gameId }: { gameId: string }) => {
         setFinishedLoading(true);
-        setTimeout(() => {
-          if (data.type === "mcq") {
-            router.push(`/course/${courseId}/chapters/${chapterId}/quiz/play/mcq/${gameId}`);
-          } else if (data.type === "open_ended") {
-            router.push(`/course/${courseId}/chapters/${chapterId}/quiz/play/open-ended/${gameId}`);
-          }
-        }, 2000);
+        const mode = data.type === "mcq" ? "mcq" : "open-ended";
+        router.push(`/course/${courseId}/chapters/${chapterId}/quiz/play/${mode}/${gameId}`);
       },
     });
   };

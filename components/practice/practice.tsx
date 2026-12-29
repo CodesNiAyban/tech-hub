@@ -131,7 +131,7 @@ export function Practice() {
               </div>
             </fieldset>
             <Button disabled={pending || remaining > 0 || topic.trim().length < 2}
-              className="mt-6 h-12 w-full gap-2 rounded-xl text-[15px] font-semibold disabled:opacity-70">
+              className="mt-6 h-12 w-full gap-2 rounded-xl text-[15px] font-semibold disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100">
               {pending ? <><Loader2 size={18} className="animate-spin"/>Generating quiz…</> :
                 remaining ? <><Timer size={18}/>Next quiz in {clock(remaining)}</> :
                   <>Generate quiz <ArrowRight size={18}/></>}

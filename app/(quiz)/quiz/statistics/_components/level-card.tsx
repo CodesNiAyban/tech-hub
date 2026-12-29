@@ -9,13 +9,13 @@ const LevelCard = ({ level }: Props) => {
     const getLevelInfo = (level: string) => {
         switch (level) {
             case "Easy":
-                return { className: "bg-green-500", icon: <CheckCircle />, label: "Easy" };
+                return { className: "bg-green-700", icon: <CheckCircle />, label: "Easy" };
             case "Medium":
-                return { className: "bg-yellow-500", icon: <AlertCircle />, label: "Medium" };
+                return { className: "bg-yellow-700", icon: <AlertCircle />, label: "Medium" };
             case "Hard":
-                return { className: "bg-red-500", icon: <AlertOctagon />, label: "Hard" };
+                return { className: "bg-red-700", icon: <AlertOctagon />, label: "Hard" };
             case "HARDCORE":
-                return { className: "bg-purple-500", icon: <Flame />, label: "Hardcore" };
+                return { className: "bg-purple-700", icon: <Flame />, label: "Expert" };
             default:
                 return { className: "bg-slate-800", icon: <Target />, label: "Unknown" };
         }

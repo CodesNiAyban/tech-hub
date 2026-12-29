@@ -52,14 +52,14 @@ const QuestionsList = ({ questions }: Props) => {
                   ) : (
                     <TableCell
                       className={`${
-                        isCorrect ? "text-green-600" : "text-red-600"
+                        isCorrect ? "text-emerald-800 dark:text-emerald-300" : "text-red-700 dark:text-red-300"
                       } font-semibold`}
                     >
                       {userAnswer}
                     </TableCell>
                   )}
 
-                  {percentageCorrect && (
+                  {percentageCorrect != null && (
                     <TableCell className="text-right">
                       {percentageCorrect}
                     </TableCell>
