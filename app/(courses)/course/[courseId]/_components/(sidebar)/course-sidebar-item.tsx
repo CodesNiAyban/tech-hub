@@ -45,19 +45,19 @@ export const CourseSidebarItem = ({
             onClick={onClick}
             type="button"
             className={cn(
-                "flex items-center gap-x-2 text-sm font-medium pl-6 transition-all",
+                "flex items-center gap-x-2 rounded-xl text-left text-sm font-medium pl-3 transition-colors",
                 isActive
-                    ? "bg-ring dark:bg-ring/30 text-slate-900 dark:text-primary"
-                    : "text-slate-700 dark:text-primary hover:bg-primary/30 dark:hover:bg-primary/30",
+                    ? "bg-orange-50 dark:bg-orange-400/15 text-foreground"
+                    : "text-muted-foreground hover:bg-muted",
                 isCompleted && "text-emerald-700 dark:text-emerald-500",
-                isCompleted && isActive && "bg-emerald-200/20 dark:bg-emerald-500/20"
+                isCompleted && isActive && "bg-emerald-100/40 dark:bg-emerald-500/10"
             )}
         >
-            <div className="flex items-center gap-x-2 py-4">
+            <div className="flex items-center gap-x-3 py-3">
                 <Icon
-                    size={22}
+                    size={18}
                     className={cn(
-                        isActive ? "text-secondary-foreground" : "",
+                        "shrink-0",
                         isCompleted ? "text-emerald-700 dark:text-emerald-500" : "text-current"
                     )}
                 />
@@ -68,13 +68,7 @@ export const CourseSidebarItem = ({
                     </Badge>
                 )}
             </div>
-            <div
-                className={cn(
-                    "ml-auto opacity-0 border-2 bg-secondary h-full transition-all",
-                    isActive ? "opacity-100" : "",
-                    isCompleted ? "border-emerald-700 dark:border-emerald-500" : "border-yellow-500"
-                )}
-            />
+
         </button>
     );
 };

@@ -26,14 +26,14 @@ const DashboardLayout = async ({
             enableSystem
             disableTransitionOnChange
         >
-            <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] xl:grid-cols-[280px_1fr]">
+            <div className="grid h-dvh w-full grid-cols-[minmax(0,1fr)] md:grid-cols-[212px_minmax(0,1fr)] xl:grid-cols-[240px_minmax(0,1fr)]">
                 <SideBar />
-                <div className="relative flex flex-col w-full">
+                <div className="flex min-h-0 min-w-0 flex-col">
                     <DashboardNavBar />
-                    <main className="flex flex-1 flex-col absolute inset-0 gap-4 p-4 overflow-y-auto xl:gap-6 xl:p-6">
+                    <main className="flex-1 overflow-y-auto px-4 py-6 sm:p-7 lg:p-9">
                         <ConfettiProvider />
                         <ToastProvider />
-                        {children}
+                        <div className="mx-auto w-full max-w-[1340px]">{children}</div>
                     </main>
                 </div>
             </div>

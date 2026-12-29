@@ -45,12 +45,12 @@ export const CourseSidebar = async ({
     const isLocked = (chapter: Chapter) => badgeLock(chapter) || !previousComplete(course.chapters, chapter.id);
 
     return (
-        <div className="h-full border-r flex flex-col overflow-y-auto shadow-sm">
-            <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
+        <div className="h-full border-r flex flex-col overflow-y-auto bg-card">
+            <div className="flex min-h-16 items-center border-b px-5 py-3">
                 <h1 className="font-semibold">{course.title}</h1>
                 {/* Check purchase */}
             </div>
-            <div className="flex flex-col w-full">
+            <div className="flex flex-col gap-1 px-3 py-5">
                 {course.chapters.map((chapter) => (
                     <CourseSidebarItem
                         key={chapter.id}
@@ -64,7 +64,7 @@ export const CourseSidebar = async ({
                     />
                 ))}
             </div>
-            <div className="p-4">
+            <div className="mx-5 border-t py-5">
                 <CourseProgress variant="success" value={progressCount || 0} />
             </div>
         </div>

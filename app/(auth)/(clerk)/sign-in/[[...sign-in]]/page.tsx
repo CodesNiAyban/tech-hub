@@ -18,22 +18,8 @@ export default function SignInPage() {
             <SignIn.Step name="start">
               <Card className="w-full sm:w-96">
                 <CardHeader>
-                  <CardTitle>
-                    <div className="flex justify-center items-center mb-6 mt-3">
-                      Sign in to <p
-                        className={cn(
-                          "font-bold", // Use a bold font
-                          "text-yellow-500 ml-1"
-                        )}
-                      >
-                        <span className="text-foreground mr-[0.5px]">Tech</span>
-                        <span className="bg-primary text-black rounded-md px-1 py-1">
-                          Hub
-                        </span>
-                      </p>
-                    </div>
-                  </CardTitle>
-                  <CardDescription>Welcome back! Please sign in to continue</CardDescription>
+                  <CardTitle>Welcome back</CardTitle>
+                  <CardDescription>Sign in to continue learning.</CardDescription>
                 </CardHeader>
                 <CardContent className="grid gap-y-4">
                   <div className="grid grid-cols-2 gap-x-4">
@@ -141,8 +127,8 @@ export default function SignInPage() {
               <SignIn.Strategy name="password">
                 <Card className="w-full sm:w-96">
                   <CardHeader>
-                    <CardTitle>Check your email</CardTitle>
-                    <CardDescription>Enter your password to continue</CardDescription>
+                    <CardTitle>Enter your password</CardTitle>
+                    <CardDescription>Sign in to your TechHub account.</CardDescription>
                     <p className="text-sm text-muted-foreground">
                       Welcome back <SignIn.SafeIdentifier />
                     </p>

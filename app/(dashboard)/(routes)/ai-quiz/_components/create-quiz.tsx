@@ -1,62 +1,21 @@
-"use client"
-import {
-    AlertDialog,
-    AlertDialogContent,
-    AlertDialogTrigger
-} from "@/components/ui/alert-dialog"
-import { CreateQuiz } from "./create-card"
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Award, Clock, PlayCircle, Swords } from "lucide-react";
+"use client";
 
-export const maxDuration = 60;
+import { AlertDialog, AlertDialogContent, AlertDialogTrigger, AlertDialogTitle } from "@/components/ui/alert-dialog";
+import { ArrowUpRight, Sparkles } from "lucide-react";
+import { CreateQuiz } from "./create-card";
 
-interface CreateQuizProps {
-    topic?: string;
-}
-
-export function CreateQuizDialog({ topic }: CreateQuizProps) {
-    return (
-        <AlertDialog>
-            <AlertDialogTrigger asChild>
-                <div>
-                    <Card className="mb-6 hover:cursor-pointer hover:opacity-75">
-                        <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-                            <CardTitle className="text-2xl font-bold">
-                                Quiz Me!
-                            </CardTitle>
-                            <Swords className="h-8 w-8 text-primary" />
-                        </CardHeader>
-                        <CardContent>
-                            <p className="text-sm text-muted-foreground">
-                                Challenge yourself with AI generated quiz.
-                            </p>
-                            <div className="mt-4 space-y-2">
-                                <div className="flex items-center">
-                                    <Clock className="h-4 w-4 mr-2 text-primary" />
-                                    <p className="text-sm">
-                                        Timed quizzes to improve your speed.
-                                    </p>
-                                </div>
-                                <div className="flex items-center">
-                                    <Award className="h-4 w-4 mr-2 text-primary" />
-                                    <p className="text-sm">
-                                        Earn badges and rewards as you progress.
-                                    </p>
-                                </div>
-                            </div>
-                        </CardContent>
-                        <CardFooter className="flex justify-end">
-                            <PlayCircle className="h-5 w-5 text-primary mr-2" />
-                            <p className="text-sm font-medium text-primary">
-                                Take a Quiz
-                            </p>
-                        </CardFooter>
-                    </Card>
-                </div>
-            </AlertDialogTrigger>
-            <AlertDialogContent>
-                <CreateQuiz topic={topic}/>
-            </AlertDialogContent>
-        </AlertDialog>
-    )
+export function CreateQuizDialog({ topic }: { topic?: string }) {
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger className={topic
+        ? "max-w-full truncate rounded-full border px-3.5 py-2 text-sm font-medium hover:border-primary"
+        : "flex items-center gap-3 rounded-2xl bg-primary p-5 text-left font-semibold text-primary-foreground transition hover:bg-primary/85"}>
+        {topic || <><Sparkles size={20} />Take a Quiz<ArrowUpRight size={18} className="ml-auto" /></>}
+      </AlertDialogTrigger>
+      <AlertDialogContent aria-describedby={undefined} className="gap-0 p-1">
+        <AlertDialogTitle className="sr-only">Create a quiz</AlertDialogTitle>
+        <CreateQuiz topic={topic} />
+      </AlertDialogContent>
+    </AlertDialog>
+  );
 }

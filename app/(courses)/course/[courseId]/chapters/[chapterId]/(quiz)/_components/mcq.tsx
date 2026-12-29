@@ -138,7 +138,7 @@ const MCQ = ({ game, chapterId, courseId }: Props) => {
 
     if (hasEnded) {
         return (
-            <div className="flex  items-center justify-center min-h-screen">
+            <div className="flex  items-center justify-center min-h-[75dvh]">
                 <Card className="flex flex-col items-center justify-center p-10">
 
                     <div className="px-4 py-2 mt-2 font-semibold text-white bg-green-500 rounded-md whitespace-nowrap">
@@ -159,42 +159,15 @@ const MCQ = ({ game, chapterId, courseId }: Props) => {
         );
     }
 
-    const getLevelClass = (level: string) => {
-        switch (level) {
-            case "Easy":
-                return "bg-green-500 dark:bg-green-700";
-            case "Medium":
-                return "bg-yellow-500";
-            case "Hard":
-                return "bg-red-500";
-            case "HARDCORE":
-                return "bg-purple-500";
-            default:
-                return "bg-slate-800";
-        }
-    };
 
     return (
-        <div className="p-8">
-            <div className="flex flex-row justify-between">
-                <div className="flex flex-col">
-                    {/* topic */}
-                    <div className="flex">
-                        <p>
-                            <span className="text-slate-400">Topic</span> &nbsp;
-                            <span className="px-2 py-1 text-white rounded-lg bg-slate-800">
-                                {game.topic}
-                            </span>
-                        </p>
-                        <p className="ml-4">
-                            <span className="text-slate-400">Level</span> &nbsp;
-                            <span className={`px-2 py-1 text-white rounded-lg ${getLevelClass(game.level)}`}>
-                                {game.level}
-                            </span>
-                        </p>
-                    </div>
-                    <div className="flex self-start mt-3 text-slate-400">
-                        <Timer className="mr-2" />
+        <div className="mx-auto max-w-3xl px-4 py-6 sm:px-8 sm:py-10">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="min-w-0">
+                    <h1 className="break-words text-2xl font-semibold">{game.topic}</h1>
+                    <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
+                        {game.level === "HARDCORE" ? "Expert" : game.level}
+                        <Timer size={16} className="ml-2" />
                         {formatTimeDelta(differenceInSeconds(now, game.createdAt))}
                     </div>
                 </div>
@@ -204,16 +177,9 @@ const MCQ = ({ game, chapterId, courseId }: Props) => {
                 />
             </div>
             <Card className="w-full mt-4">
-                <CardHeader className="flex flex-row items-center">
-                    <CardTitle className="mr-5 text-center divide-y divide-zinc-600/50">
-                        <div>{questionIndex + 1}</div>
-                        <div className="text-base text-slate-400">
-                            {game.questions.length}
-                        </div>
-                    </CardTitle>
-                    <CardDescription className="flex-grow text-lg">
-                        {currentQuestion?.question}
-                    </CardDescription>
+                <CardHeader className="gap-2">
+                    <CardDescription>Question {questionIndex + 1} of {game.questions.length}</CardDescription>
+                    <CardTitle className="break-words text-xl leading-snug">{currentQuestion?.question}</CardTitle>
                 </CardHeader>
             </Card>
             <div className="flex flex-col items-center justify-center w-full mt-4">
@@ -222,21 +188,22 @@ const MCQ = ({ game, chapterId, courseId }: Props) => {
                         <Button
                             key={`${option}-${index}`}
                             variant={selectedChoice === index ? "default" : "outline"}
-                            className="justify-start w-full py-8 mb-4"
+                            aria-pressed={selectedChoice === index}
+                            className="mb-3 h-auto w-full justify-start whitespace-normal py-3 text-left font-medium"
                             onClick={() => setSelectedChoice(index)}
                         >
                             <div className="flex items-center justify-start">
-                                <div className="p-2 px-3 mr-5 border rounded-md">
+                                <div className="mr-3 grid size-8 shrink-0 place-items-center rounded-lg border border-current/20">
                                     {index + 1}
                                 </div>
-                                <div className="text-start">{option}</div>
+                                <div className="text-start [overflow-wrap:anywhere]">{option}</div>
                             </div>
                         </Button>
                     );
                 })}
                 <Button
                     variant="default"
-                    className="mt-2"
+                    className="mt-2 self-end px-6"
                     size="lg"
                     disabled={isChecking || hasEnded || selectedChoice === null} // Ensure a choice is selected
                     onClick={handleNext}

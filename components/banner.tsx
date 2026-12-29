@@ -5,12 +5,12 @@ import { cn } from "@/lib/utils";
 import { useState } from "react";
 
 const bannerVariants = cva(
-    "border text-center p-4 text-sm flex items-center w-full rounded-md",
+    "border text-left px-5 py-3 text-sm flex items-center w-full rounded-md",
     {
         variants: {
             variant: {
                 warning: "bg-yellow-100/90 border-yellow-300 text-yellow-800",
-                success: "bg-green-100 border-green-300 text-green-800"
+                success: "bg-emerald-50 border-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:border-emerald-900 dark:text-emerald-200"
             }
         },
         defaultVariants: {
@@ -42,11 +42,11 @@ export const Banner = ({
     return (
         <div className={cn(bannerVariants({ variant }))}>
             <div className="flex items-center">
-                <Icon className="h-4 w-4 mr-2 text-destructive" />
+                <Icon className="h-4 w-4 mr-2 shrink-0" />
                 {label}
             </div>
-            <button className="ml-auto" onClick={() => setIsVisible(false)}>
-                <X className="h-4 w-4 text-destructive" />
+            <button aria-label="Dismiss" className="ml-auto" onClick={() => setIsVisible(false)}>
+                <X className="h-4 w-4 shrink-0" />
             </button>
         </div>
     )

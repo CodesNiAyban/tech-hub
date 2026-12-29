@@ -4,6 +4,7 @@ import InfoCard from "./_components/info-card";
 import { auth } from "@clerk/nextjs/server";
 import { getDashboardCourses } from "@/actions/get-dashboard-courses";
 import { CoursesList } from "@/components/courses-list";
+import { plan } from "@/lib/subscription";
 import db from "@/lib/db";
 
 export const maxDuration = 60;
@@ -28,7 +29,8 @@ export default async function Dashboard() {
     },
   });
   return (
-    <div className="p-6 space-y-4 mt-10">
+    <div className="space-y-6">
+      <h1 className="page-heading">My learning</h1>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <InfoCard
           icon={Clock}
@@ -47,7 +49,7 @@ export default async function Dashboard() {
       <CoursesList
         items={[...coursesInProgress, ...completedCourses]}
         currentUserId={userId} 
-        userSubscription={userSubscription?.subscription || "null"}
+        userSubscription={plan(userSubscription) || "null"}
       />
     </div>
   );

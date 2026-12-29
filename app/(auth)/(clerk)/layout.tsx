@@ -1,3 +1,4 @@
+import { Logo } from "@/components/logo";
 import { siteConfig } from "@/config/site";
 import { checkRole } from "@/lib/role";
 import { Metadata } from "next";
@@ -21,7 +22,8 @@ const MarketingLayout = ({
             enableSystem
             disableTransitionOnChange
         >
-            <main className="flex h-screen w-full items-center justify-center">
+            <main className="flex min-h-dvh w-full flex-col items-center justify-center gap-6 px-4 py-10">
+                <Logo />
                 {children}
             </main>
         </ThemeProvider>

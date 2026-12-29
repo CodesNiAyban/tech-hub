@@ -9,7 +9,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 const progressVariants = cva("h-full w-full flex-1 bg-primary transition-all", {
   variants: {
     variant: {
-      default: "bg-sky-600",
+      default: "bg-primary",
       success: "bg-emerald-600",
     },
   },
@@ -31,6 +31,7 @@ const Progress = React.forwardRef<
 >(({ className, value, variant, ...props }, ref) => (
   <ProgressPrimitive.Root
     ref={ref}
+    value={value}
     className={cn(
       "relative h-4 w-full overflow-hidden rounded-full bg-secondary",
       className

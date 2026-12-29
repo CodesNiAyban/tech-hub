@@ -1,47 +1,23 @@
-"use client"
+"use client";
 
-import qs from "query-string"
-import { Input } from "@/components/ui/input";
-import { useDebounce } from "@/hooks/use-debounce";
 import { Search } from "lucide-react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { Input } from "@/components/ui/input";
 
-const SearchComponent = () => {
-    const searchParams = useSearchParams();
-    const router = useRouter();
+export default function SearchComponent() {
+  const params = useSearchParams();
+  const browse = usePathname() === "/";
+  const title = browse ? params.get("title") || "" : "";
+  const category = browse && params.get("categoryId");
 
-    const [value, setValue] = useState("")
-    const debouncedValue = useDebounce(value);
-
-    const currentCategoryId = searchParams.get("categoryId")
-
-    // useEffect(() => {
-    //     const url = qs.stringifyUrl({
-    //         url: '/',
-    //         query: {
-    //             categoryId: currentCategoryId,
-    //             title: debouncedValue,
-    //         }
-    //     }, { skipEmptyString: true, skipNull: true });
-
-    //     router.push(url);
-    // }, [currentCategoryId, debouncedValue, router]);
-
-    return (
-        <form>
-            <div className="relative">
-                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                <Input
-                    value={value}
-                    onChange={(e) => setValue(e.target.value)}
-                    type="search"
-                    placeholder="Search for a course"
-                    className="w-full appearance-none bg-background pl-8 shadow-none md:w-2/3 lg:w-1/3"
-                />
-            </div>
-        </form>
-    );
+  return (
+    <form action="/" role="search" className="relative max-w-md" key={title}>
+      {category && <input type="hidden" name="categoryId" value={category} />}
+      <button type="submit" aria-label="Search" className="absolute inset-y-0 left-0 grid w-10 place-items-center rounded-lg text-muted-foreground hover:text-foreground">
+        <Search size={17} />
+      </button>
+      <Input type="search" name="title" defaultValue={title} aria-label="Search courses"
+        placeholder="Search courses" className="h-10 border-transparent bg-muted/70 pl-10 shadow-none focus-visible:bg-card" />
+    </form>
+  );
 }
-
-export default SearchComponent;

@@ -1,7 +1,7 @@
 import { Menu } from "lucide-react";
 import { Chapter, Course, UserProgress } from "@prisma/client";
 
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { CourseSidebar } from "./course-sidebar";
 
 interface CourseMobileSidebarProps {
@@ -19,10 +19,11 @@ const CourseMobileSidebar = ({
 }: CourseMobileSidebarProps) => {
   return (
     <Sheet>
-      <SheetTrigger className="md:hidden pr-4 hover:opacity-75 transition">
+      <SheetTrigger aria-label="Course lessons" className="md:hidden pr-4 hover:opacity-75 transition">
         <Menu />
       </SheetTrigger>
-      <SheetContent side="left" className="p-0">
+      <SheetContent side="left" aria-describedby={undefined} className="p-0">
+        <SheetTitle className="sr-only">Course lessons</SheetTitle>
         <CourseSidebar course={course} progressCount={progressCount} />
       </SheetContent>
     </Sheet>

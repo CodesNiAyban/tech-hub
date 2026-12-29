@@ -61,14 +61,14 @@ const CourseLayout = async ({
             disableTransitionOnChange
         >
             <div className="h-full">
-                <div className="h-[80px] md:pl-80 fixed inset-y-0 w-full z-50">
+                <div className="fixed inset-x-0 top-0 z-40 md:pl-72">
                     <CourseNavbar course={course} progressCount={progressCount} />
                 </div>
-                <div className="hidden md:flex h-full w-80 flex-col fixed inset-y-0 z-50">
+                <div className="hidden md:flex h-full w-72 flex-col fixed inset-y-0 z-50">
                     <ToastProvider />
                     <CourseSidebar course={course} progressCount={progressCount} />
                 </div>
-                <main className="md:pl-80 pt-[60px] h-full">{children}</main>
+                <main className="md:pl-72 pt-16">{children}</main>
             </div>
         </ThemeProvider>
     );

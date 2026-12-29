@@ -3,19 +3,15 @@
 import { cn } from "@/lib/utils";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import qs from "query-string";
-import Image from "next/image";
-import { Category } from "@prisma/client";
 
 interface CategoryItemProps {
     label: string;
     value?: string;
-    iconSrc?: string;
 }
 
 export const CategoryItem = ({
     label,
     value,
-    iconSrc,
 }: CategoryItemProps) => {
     const pathname = usePathname();
     const router = useRouter();
@@ -24,7 +20,7 @@ export const CategoryItem = ({
     const currentCategoryId = searchParams.get("categoryId");
     const currentTitle = searchParams.get("title");
 
-    const isSelected = currentCategoryId === value;
+    const isSelected = currentCategoryId === (value ?? null);
 
     const onClick = () => {
         const url = qs.stringifyUrl({
@@ -40,16 +36,13 @@ export const CategoryItem = ({
 
     return (
         <button
-            onClick={onClick}
+            onClick={onClick} aria-pressed={isSelected}
             className={cn(
-                "py-2 px-3 text-sm border rounded-full flex items-center gap-x-1 hover:border-primary hover:bg-primary/20 transition",
-                isSelected && "border-primary bg-primary text-primary-800"
+                "shrink-0 rounded-full border bg-card px-3 py-2 text-[13px] font-medium transition-colors hover:border-foreground/50",
+                isSelected && "border-foreground bg-foreground text-background"
             )}
         >
-            {iconSrc && <Image src={iconSrc} alt={label} width={20} height={20} />}
-            <div className="truncate ml-2">
-                {label}
-            </div>
+            {label}
         </button>
     );
 };

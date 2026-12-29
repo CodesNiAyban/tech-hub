@@ -34,7 +34,7 @@ const OpenEnded = ({ game, courseId, chapterId }: Props) => {
     const currentQuestion = useMemo(() => {
         return game.questions[questionIndex];
     }, [questionIndex, game.questions]);
-    const [now, setNow] = useState(new Date());
+    const [now, setNow] = useState(game.createdAt);
     const { mutate: checkAnswer, isPending: isChecking } = useMutation({
         mutationFn: async () => {
             let filledAnswer = blankAnswer;
@@ -107,7 +107,7 @@ const OpenEnded = ({ game, courseId, chapterId }: Props) => {
 
     if (hasEnded) {
         return (
-            <div className="flex items-center justify-center min-h-screen">
+            <div className="flex items-center justify-center min-h-[75dvh]">
                 <div className="flex flex-col items-center justify-center">
                     <div className="px-4 py-2 mt-2 font-semibold text-white bg-green-500 rounded-md whitespace-nowrap">
                         You Completed in{" "}
@@ -125,58 +125,24 @@ const OpenEnded = ({ game, courseId, chapterId }: Props) => {
         );
     }
 
-    const getLevelClass = (level: string) => {
-        switch (level) {
-            case "Easy":
-                return "bg-green-500 dark:bg-green-700";
-            case "Medium":
-                return "bg-yellow-500";
-            case "Hard":
-                return "bg-red-500";
-            case "HARDCORE":
-                return "bg-purple-500";
-            default:
-                return "bg-slate-800";
-        }
-    };
 
     return (
-        <div className="p-8">
-            <div className="flex flex-row justify-between">
-                <div className="flex flex-col">
-                    {/* topic */}
-                    <div className="flex">
-                        <p>
-                            <span className="text-slate-400">Topic</span> &nbsp;
-                            <span className="px-2 py-1 text-white rounded-lg bg-slate-800">
-                                {game.topic}
-                            </span>
-                        </p>
-                        <p className="ml-4">
-                            <span className="text-slate-400">Level</span> &nbsp;
-                            <span className={`px-2 py-1 text-white rounded-lg ${getLevelClass(game.level)}`}>
-                                {game.level}
-                            </span>
-                        </p>
-                    </div>
-                    <div className="flex self-start mt-3 text-slate-400">
-                        <Timer className="mr-2" />
+        <div className="mx-auto max-w-3xl px-4 py-6 sm:px-8 sm:py-10">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="min-w-0">
+                    <h1 className="break-words text-2xl font-semibold">{game.topic}</h1>
+                    <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
+                        {game.level === "HARDCORE" ? "Expert" : game.level}
+                        <Timer size={16} className="ml-2" />
                         {formatTimeDelta(differenceInSeconds(now, game.createdAt))}
                     </div>
                 </div>
                 <OpenEndedPercentage percentage={averagePercentage} />
             </div>
             <Card className="w-full mt-4">
-                <CardHeader className="flex flex-row items-center">
-                    <CardTitle className="mr-5 text-center divide-y divide-zinc-600/50">
-                        <div>{questionIndex + 1}</div>
-                        <div className="text-base text-slate-400">
-                            {game.questions.length}
-                        </div>
-                    </CardTitle>
-                    <CardDescription className="flex-grow text-lg">
-                        {currentQuestion?.question}
-                    </CardDescription>
+                <CardHeader className="gap-2">
+                    <CardDescription>Question {questionIndex + 1} of {game.questions.length}</CardDescription>
+                    <CardTitle className="break-words text-xl leading-snug">{currentQuestion?.question}</CardTitle>
                 </CardHeader>
             </Card>
             <div className="flex flex-col items-center justify-center w-full mt-4">

@@ -122,8 +122,8 @@ const ChapterIdPage = async ({
                     label={entitled ? "Complete the previous lesson to continue." : `You need to be subscribed to TechHub ${chapter.subscription} or purchase this course to watch this chapter`}
                 />
             )}
-            <div className="flex flex-col max-w-4xl mx-auto pb-20">
-                <div className="p-4">
+            <div className="mx-auto flex max-w-5xl flex-col px-4 pb-16 pt-5 sm:px-7 sm:pt-7">
+                <div className="overflow-hidden rounded-2xl bg-black">
                     <VideoPlayer
                         chapterId={params.chapterId}
                         title={chapter.title}
@@ -136,10 +136,10 @@ const ChapterIdPage = async ({
                     />
                 </div>
                 <div>
-                    <div className="p-4 flex flex-col md:flex-row items-center justify-between">
-                        <h2 className="text-2xl font-semibold mb-2">{chapter.title}</h2>
+                    <div className="flex flex-wrap items-center justify-between gap-4 py-6">
+                        <h2 className="text-2xl font-semibold">{chapter.title}</h2>
                         {locked ? !entitled && (
-                            <div className="flex items-center justify-center gap-x-2">
+                            <div className="flex flex-wrap items-center gap-2">
                                 <Button size='sm' asChild>
                                     <Link href={`/pricing`}>
                                         Subscribe to TechHub {chapter.subscription}
@@ -148,7 +148,7 @@ const ChapterIdPage = async ({
                                 {!course.price || course.price > 0 && <CourseEnrollButton price={course.price || 0} courseId={params.courseId} />}
                             </div>
                         ) : (
-                            <div className="flex items-center justify-center gap-x-2">
+                            <div className="flex flex-wrap items-center gap-2">
                                 {chapter.quiz && quiz &&
                                     <>
                                         {quizzes.length > 0 &&
@@ -185,7 +185,7 @@ const ChapterIdPage = async ({
                         )}
                     </div>
                     <Separator />
-                    <div>
+                    <div className="py-5 [&_.ql-editor]:px-0 [&_.ql-editor]:text-base [&_.ql-editor]:leading-7">
                         <Preview value={chapter.description!} />
                     </div>
                     {!locked && chapter.pdfUrl && (

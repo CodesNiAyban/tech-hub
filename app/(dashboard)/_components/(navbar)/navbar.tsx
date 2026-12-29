@@ -1,13 +1,10 @@
-import { canTeach } from "@/lib/subscription";
+import { canTeach, plan } from "@/lib/subscription";
 import { LogoPhone } from "@/components/logo-phone"
 import { ModeToggle } from "@/components/theme-button"
 import { Button } from "@/components/ui/button"
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
-import { ClerkLoaded, ClerkLoading, SignedIn, SignedOut, UserButton } from "@clerk/nextjs"
-import {
-    Loader2,
-    Menu
-} from "lucide-react"
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { AccountMenu } from "@/components/account-menu"
+import { Menu } from "lucide-react"
 import { MobileSubscriptionCard } from "../(sidebar)/mobile-subscription-card"
 import { NavBarRoutes } from "./navbar-routes"
 import SearchComponent from "./search"
@@ -30,8 +27,9 @@ export const DashboardNavBar = async () => {
         });
     }
 
+    const tier = plan(userSubscription);
     return (
-        <header className="flex h-14 items-center gap-4 border-b bg-muted/40 px-4 lg:h-[60px] lg:px-6 duration-1000 animate-in slide-in-from-top-12 z-10 backdrop-blur-sm">
+        <header className="topbar">
             <Sheet>
                 <SheetTrigger asChild>
                     <Button
@@ -43,48 +41,33 @@ export const DashboardNavBar = async () => {
                         <span className="sr-only">Toggle navigation menu</span>
                     </Button>
                 </SheetTrigger>
-                <SheetContent side="left" className="flex flex-col">
+                <SheetContent side="left" aria-describedby={undefined} className="flex flex-col overflow-y-auto">
+                    <SheetTitle className="sr-only">Navigation</SheetTitle>
                     <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
                         <LogoPhone />
-                        {userSubscription?.subscription?.toString() !== "null" && (
+                        {tier && (
                             <Badge className="ml-2 lg:block md:hidden sm:text-sm" variant="outline">
-                                <Link href="/pricing">{userSubscription?.subscription}</Link>
+                                <Link href="/pricing">{tier}</Link>
                             </Badge>
                         )}
                     </div>
                     <NavBarRoutes />
-                    {(userSubscription?.subscription?.toString() === "BASIC" || !userSubscription?.subscription) &&
+                    {!canTeach(userSubscription) &&
                         <div className="mt-auto">
                             <MobileSubscriptionCard />
                         </div>
                     }
                 </SheetContent>
             </Sheet>
-            <div className="w-full flex items-center gap-x-3 justify-between bg-transparent"> {/* Added flex and justify-between classes */}
-                <div className="flex-1 bg-transparent"> {/* Added flex-1 class to make it take remaining space */}
+            <div className="flex min-w-0 flex-1 items-center justify-between gap-2 sm:gap-4">
+                <div className="min-w-0 flex-1">
                     <SearchComponent />
                 </div>
                 {canTeach(userSubscription) &&
                     <TeacherStudentButton />
                 }
                 <ModeToggle />
-                <ClerkLoading>
-                    <Loader2 className="h-5 w-5 text-muted-foreground animate-spin" />
-                </ClerkLoading>
-                <SignedOut>
-                    <Button size="sm" variant="outline" asChild>
-                        <Link href="/sign-in">
-                            Login
-                        </Link>
-                    </Button>
-                </SignedOut>
-                <ClerkLoaded>
-                    <SignedIn>
-                        <UserButton
-                        // afterSignOutUrl="/"
-                        />
-                    </SignedIn>
-                </ClerkLoaded>
+                <AccountMenu />
             </div>
         </header>
     );

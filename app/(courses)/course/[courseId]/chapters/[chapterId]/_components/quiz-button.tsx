@@ -108,7 +108,7 @@ export const ChapterQuiz = ({
   return (
     <Form {...createForm}>
       <form id="edit-course">
-        <Button disabled={isPending} type="button" onClick={handleButtonClick}>
+        <Button variant="outline" disabled={isPending} type="button" onClick={handleButtonClick}>
           Generate new quiz
           <RotateCcw className=" w-4 h-4 ml-2" />
         </Button>

@@ -1,6 +1,5 @@
 import { Logo } from "@/components/logo"
-import { Button } from "@/components/ui/button"
-import { Bell } from "lucide-react"
+import { canTeach, plan } from "@/lib/subscription"
 import { SidebarRoutes } from "./sidebar-routes"
 import { SubscriptionCard } from "./subscription-card"
 import db from "@/lib/db"
@@ -20,25 +19,22 @@ export const SideBar = async () => {
     });
   }
 
+  const tier = plan(userSubscription);
   return (
-    <div className="hidden border-r bg-muted/40 md:block backdrop-blur-sm duration-1000 animate-in slide-in-from-left-12">
-      <div className="flex h-full max-h-screen flex-col gap-2">
-        <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
+    <div className="hidden overflow-y-auto border-r bg-card md:block">
+      <div className="flex min-h-full max-h-screen flex-col gap-2">
+        <div className="flex h-16 items-center border-b px-5">
           <Logo />
-          {userSubscription?.subscription && userSubscription.subscription !== "null" && (
-            <Badge className="ml-1 text-xs xl:block lg:hidden md:hidden sm:hidden" variant="outline">
-              <Link href="/pricing">{userSubscription?.subscription === "LIFETIME" ? "LT" : userSubscription?.subscription ? userSubscription?.subscription : "FREE"}</Link>
+          {tier && (
+            <Badge className="ml-auto border-0 bg-muted px-2 text-[10px] font-semibold tracking-wider" variant="outline">
+              <Link href="/pricing">{tier === "LIFETIME" ? "LT" : tier}</Link>
             </Badge>
           )}
-          <Button variant="outline" size="icon" className="h-8 w-8 ml-auto">
-            <Bell className="h-4 w-4" />
-            <span className="sr-only">Toggle notifications</span>
-          </Button>
         </div>
         <div className="flex-1">
           <SidebarRoutes />
         </div>
-        {(userSubscription?.subscription?.toString() === "BASIC" || userSubscription?.subscription === "null" || !userSubscription?.subscription) && (
+        {!canTeach(userSubscription) && (
           <div className="mt-auto p-4">
             <SubscriptionCard />
           </div>

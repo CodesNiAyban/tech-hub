@@ -28,30 +28,23 @@ const AIQuizPage = async () => {
         return redirect("/pricing");
     }
 
-    const topics = await db.topic_count.findMany({});
-    const formattedTopics = topics.map((topic) => {
-        return {
-            text: topic.topic,
-            value: topic.count,
-        };
-    });
-
     return (
-        <main className="mt-16">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="flex items-center justify-center">
-                    <h2 className="mr-3 text-3xl font-bold tracking-tight dark:text-white sm:text-5xl">WELCOME TO AI QUIZ</h2>
+        <section>
+            <div className="mx-auto max-w-6xl">
+                <div className="mb-6">
+                    <h1 className="page-heading">AI practice</h1>
+                    <p className="page-subtitle">Start a quiz on your own topic or revisit an earlier attempt.</p>
                 </div>
-                <div className="grid gap-4 mt-4 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-2">
+                <div className="grid gap-4 sm:grid-cols-2">
                     <TakeAQuizCard />
                     <HistoryDialog userId={userId} />
                 </div>
-                <div className="grid gap-4 mt-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-7">
-                    <HotTopicsCard formattedTopics={formattedTopics} />
+                <div className="mt-5 grid items-start gap-4 lg:grid-cols-[2fr_3fr]">
+                    <HotTopicsCard />
                     <RecentActivityCard />
                 </div>
             </div>
-        </main>
+        </section>
     );
 }
 

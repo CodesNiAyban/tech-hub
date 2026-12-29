@@ -1,4 +1,3 @@
-import { IconBadge } from "@/components/icon-badge";
 import { LucideIcon } from "lucide-react";
 
 interface InfoCardProps {
@@ -15,14 +14,10 @@ const InfoCard = ({
   label,
 }: InfoCardProps) => {
   return (
-    <div className="border rounded-md flex items-center gap-x-2 p-3">
-      <IconBadge variant={variant} icon={Icon} />
-      <div>
-        <p className="font-medium">{label}</p>
-        <p className="text-gray-500 text-sm">
-          {numberOfItems} {numberOfItems === 1 ? "Course" : "Courses"}
-        </p>
-      </div>
+    <div className="surface flex items-center gap-4 p-5">
+      <Icon className={variant === "success" ? "text-emerald-600" : "text-orange-500"} size={23} />
+      <p className="text-sm font-medium text-muted-foreground">{label}</p>
+      <span className="ml-auto text-2xl font-semibold tabular-nums">{numberOfItems}</span>
     </div>
   );
 };

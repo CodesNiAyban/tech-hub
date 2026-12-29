@@ -1,9 +1,9 @@
 export function QuizArt() {
   return (
-    <svg viewBox="0 0 450 240" aria-hidden="true" className="absolute right-0 top-1/2 hidden h-full max-w-[45%] -translate-y-1/2 md:block lg:right-6">
+    <svg viewBox="0 0 450 240" aria-hidden="true" className="absolute right-0 top-1/2 hidden h-full max-w-[37%] -translate-y-1/2 md:block lg:right-6">
       <defs>
         <pattern id="dots" x="0" y="0" width="17" height="17" patternUnits="userSpaceOnUse">
-          <circle cx="3" cy="3" r="1.1" fill="#ffffff" opacity=".22" />
+          <circle cx="3" cy="3" r="1.1" fill="#9a948c" opacity=".4" />
         </pattern>
         <linearGradient id="sheet" x2="0.5" y2="1">
           <stop stopColor="#fffdf7" /><stop offset="1" stopColor="#fff1d6" />
@@ -11,8 +11,8 @@ export function QuizArt() {
         <path id="spark" d="M0 -15Q2 -2 15 0Q2 2 0 15Q-2 2 -15 0Q-2 -2 0 -15" />
       </defs>
       <path fill="url(#dots)" d="M60 0H450V240H60Z" />
-      <ellipse cx="232" cy="126" rx="206" ry="64" transform="rotate(-15 232 126)" fill="none" stroke="#f8cd84" strokeOpacity=".5" strokeDasharray="5 6"/>
-      <g stroke="#121216" strokeWidth="4" strokeLinejoin="round">
+      <ellipse cx="232" cy="126" rx="206" ry="64" transform="rotate(-15 232 126)" fill="none" stroke="#d29b51" strokeOpacity=".5" strokeDasharray="5 6"/>
+      <g stroke="#121216" strokeWidth="3" strokeLinejoin="round">
         <g transform="rotate(14 240 126)">
           <rect x="165" y="47" width="164" height="175" rx="18" fill="#89522b"/>
           <rect x="165" y="40" width="164" height="175" rx="18" fill="#ff9826"/>
@@ -41,9 +41,9 @@ export function QuizArt() {
         </g>
       </g>
       <use href="#spark" fill="#ffaf37" transform="translate(358 59) scale(1.4)"/>
-      <use href="#spark" fill="#fff5d4" transform="translate(378 79) scale(.65)"/>
+      <use href="#spark" fill="#f69218" transform="translate(378 79) scale(.65)"/>
       <use href="#spark" fill="#ffaf37" transform="translate(89 181) scale(.8)"/>
-      <path d="M92 53l-6-16m17 13 3-13m-27 26-13-7" stroke="#fff3ce" strokeWidth="4" strokeLinecap="round"/>
+      <path d="M92 53l-6-16m17 13 3-13m-27 26-13-7" stroke="#393432" strokeWidth="4" strokeLinecap="round"/>
     </svg>
   );
 }

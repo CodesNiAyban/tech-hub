@@ -13,7 +13,7 @@ import Image from 'next/image';
 
 export default function SignUpPage() {
   return (
-    <div className="flex h-screen w-full items-center justify-center">
+    <div className="flex w-full items-center justify-center">
       <SignUp.Root>
         <Clerk.Loading>
           {(isGlobalLoading: boolean | undefined) => (
@@ -21,11 +21,8 @@ export default function SignUpPage() {
               <SignUp.Step name="start">
                 <Card className="w-full sm:w-96">
                   <CardHeader>
-                    <div className="flex justify-center items-center mb-3">
-                      <Image src="/logo.svg" alt="Logo" height={60} width={60} />
-                    </div>
                     <CardTitle>Create your account</CardTitle>
-                    <CardDescription>Welcome! Please fill in the details to get started.</CardDescription>
+                    <CardDescription>Save your progress and pick up where you left off.</CardDescription>
                   </CardHeader>
                   <CardContent className="grid gap-y-4">
                     <div className="grid grid-cols-2 gap-x-4">

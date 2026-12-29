@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, BookOpen, Github, PlayCircle, Zap } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Github, PlayCircle } from "lucide-react";
 import Link from "next/link";
 import localFont from "next/font/local";
 import { SiNextdotjs, SiReact, SiTypescript, SiVuedotjs } from "react-icons/si";
@@ -34,9 +34,9 @@ async function Courses() {
           const course = courses.find(c => c.title === title);
           if (!course) return null;
           return (
-            <Link key={course.id} href={{ pathname: "/sign-in", query: { redirect_url: "/?title=" + encodeURIComponent(title) } }} className="group flex items-center gap-3 rounded-2xl border border-stone-200 bg-white p-4 transition hover:border-orange-400 hover:shadow-sm">
+            <Link key={course.id} href={{ pathname: "/sign-in", query: { redirect_url: "/?title=" + encodeURIComponent(title) } }} className="group flex items-center gap-3 rounded-2xl border border-stone-200 bg-white p-4 transition hover:border-orange-400 hover:-translate-y-0.5">
               <span className={`rounded-xl p-3 ${color}`}><Icon size={25}/></span>
-              <span className="text-sm font-semibold">{title}<span className="mt-1 block text-xs font-normal text-stone-500">Sign in to explore</span></span>
+              <span className="text-sm font-semibold">{title}<span className="mt-1 block text-xs font-normal text-stone-500">View course</span></span>
               <ArrowUpRight className="ml-auto shrink-0 text-stone-400 group-hover:text-black" size={17}/>
             </Link>
           );
@@ -48,10 +48,10 @@ async function Courses() {
 
 export function PracticeHome() {
   return (
-    <div className="min-h-screen bg-[#f7f7f5] text-[#201f22]">
+    <div className="min-h-screen bg-background text-foreground">
       <header className="border-b border-stone-200 bg-white">
-        <nav className="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between gap-2 px-4 sm:px-8" aria-label="Main">
-          <div className="text-xl [&_img]:hidden [&_div]:flex"><Logo /></div>
+        <nav className="mx-auto flex h-[68px] max-w-[1176px] items-center justify-between gap-2 px-4 sm:px-8" aria-label="Main">
+          <Logo />
           <div className="hidden gap-7 text-sm font-medium text-stone-600 md:flex">
             <Link href="#courses" className="hover:text-black">Courses</Link>
             <Link href="/demo" className="flex items-center gap-2 hover:text-black"><PlayCircle size={16}/>Sample lesson</Link>
@@ -59,25 +59,24 @@ export function PracticeHome() {
           </div>
           <div className="flex items-center gap-1 sm:gap-3">
             <Button variant="ghost" asChild className="px-2"><Link href="/sign-in">Sign in</Link></Button>
-            <Button asChild className="h-10 gap-2 rounded-xl bg-stone-900 px-3 text-white hover:bg-stone-700 sm:px-5">
+            <Button asChild className="h-10 gap-2 rounded-xl bg-stone-900 px-3 text-white hover:bg-stone-700 sm:px-5 [&_svg]:max-[400px]:hidden">
               <Link href="/sign-up">Get started <ArrowRight size={16}/></Link>
             </Button>
           </div>
         </nav>
       </header>
-      <main className="mx-auto max-w-[1200px] px-4 pb-10 pt-5 sm:px-8 sm:pt-8">
-        <section className="relative isolate overflow-hidden rounded-3xl bg-[#202023] px-6 py-8 text-white sm:px-10 sm:py-10">
+      <main className="mx-auto max-w-[1176px] px-4 pb-10 pt-5 sm:px-8 sm:pt-3">
+        <section className="relative isolate overflow-hidden py-6 sm:py-11 lg:py-14">
           <QuizArt />
-          <div className="relative z-10 md:max-w-[54%] lg:max-w-[62%]">
-            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-orange-300"><Zap fill="currentColor" size={15}/>Practice lab</p>
-            <h1 className={`${heading.className} my-3 text-[36px] leading-[1.08] sm:text-5xl lg:text-[56px]`}>Put your skills <span className="whitespace-nowrap text-primary">to the test.</span></h1>
-            <p className="max-w-[510px] text-sm leading-relaxed text-stone-300 sm:text-base">Turn any topic into a quick AI quiz, or explore a course and track your progress as you learn.</p>
+          <div className="relative z-10 md:max-w-[61%] lg:max-w-[68%]">
+            <h1 className={`${heading.className} mb-4 text-[clamp(2.25rem,5.1vw,4.25rem)] leading-[1.04] tracking-[-0.012em]`}><span className="whitespace-nowrap">Put your skills</span> <span className="relative whitespace-nowrap">to the test<svg viewBox="0 0 285 14" preserveAspectRatio="none" aria-hidden="true" className="absolute -bottom-1 left-0 h-2.5 w-full text-primary"><path d="M1 10Q105 -5 282 6Q287 9 279 11Q122 5 6 14Z" fill="currentColor"/></svg></span>.</h1>
+            <p className="max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">Generate a quiz on any topic or pick a practice set. Get instant feedback on every answer.</p>
           </div>
         </section>
         <Practice />
         <Courses />
       </main>
-      <footer className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-5 px-4 pb-8 text-sm text-stone-600 sm:px-8">
+      <footer className="mx-auto flex max-w-[1176px] flex-wrap items-center gap-5 px-4 pb-8 text-sm text-stone-600 sm:px-8">
         <Link href="/demo" className="flex items-center gap-2 hover:underline"><BookOpen size={16}/>Sample SQL lesson</Link>
         <a href="https://github.com/CodesNiAyban/tech-hub" className="ml-auto hover:underline">GitHub ↗</a>
       </footer>

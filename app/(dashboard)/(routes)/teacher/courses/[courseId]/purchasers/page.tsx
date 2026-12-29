@@ -114,7 +114,7 @@ const CourseUsers = async ({ params: routeParams }: { params: Promise<{ courseId
         const filteredData = data.filter((row): row is ExtendedPurchase => row !== null);
 
         return (
-            <div className="items-center m-4 mt-16">
+            <div className="items-center">
                 <h1 className="text-lg font-semibold md:text-2xl">{selectedCourse} Course Purchasers</h1>
                 <DataTable columns={columns} data={filteredData} />
             </div>

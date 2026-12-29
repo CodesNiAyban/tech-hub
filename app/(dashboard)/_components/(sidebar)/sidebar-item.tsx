@@ -29,11 +29,12 @@ const SideBarItem = ({
     return (
         <Link
             href={href}
-            className={cn("flex items-center gap-3 rounded-lg px-3 py-3 text-muted-foreground transition-all hover:text-primary ",
-                isActive && "flex items-center gap-3 rounded-lg bg-muted px-3 py-3 text-primary transition-all hover:text-primary",
+            aria-current={isActive ? "page" : undefined}
+            className={cn("flex items-center gap-3 rounded-lg px-3 py-3 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+                isActive && "bg-orange-50 font-semibold text-orange-900 dark:bg-orange-400/15 dark:text-orange-300",
             )}
         >
-            <Icon className="h-6 w-6" />
+            <Icon className="size-[18px]" />
             {label}
         </Link>
     );

@@ -58,27 +58,27 @@ export function DataTable<TData, TValue>({
 
     return (
         <div>
-            <div className="flex items-center py-4 justify-between">
+            <div className="flex flex-wrap items-center gap-3 py-4 justify-between">
                 <Input
-                    placeholder="Search Title..."
+                    placeholder="Filter by title" aria-label="Filter by title"
                     value={(table.getColumn("title")?.getFilterValue() as string) ?? ""}
                     onChange={(event) =>
                         table.getColumn("title")?.setFilterValue(event.target.value)
                     }
-                    className="max-w-sm"
+                    className="min-w-32 max-w-sm flex-1"
                 />
 
                 <CreateCourseDialog />
 
             </div>
-            <div className="rounded-md border">
+            <div className="surface overflow-hidden">
                 <Table>
-                    <TableHeader>
+                    <TableHeader className="bg-muted/60">
                         {table.getHeaderGroups().map((headerGroup) => (
                             <TableRow key={headerGroup.id}>
                                 {headerGroup.headers.map((header) => {
                                     return (
-                                        <TableHead key={header.id}>
+                                        <TableHead key={header.id} className={["price", "purchases", "userCount"].includes(header.column.id) ? "hidden lg:table-cell" : "px-3"}>
                                             {header.isPlaceholder
                                                 ? null
                                                 : flexRender(
@@ -99,7 +99,7 @@ export function DataTable<TData, TValue>({
                                     data-state={row.getIsSelected() && "selected"}
                                 >
                                     {row.getVisibleCells().map((cell) => (
-                                        <TableCell key={cell.id}>
+                                        <TableCell key={cell.id} className={["price", "purchases", "userCount"].includes(cell.column.id) ? "hidden lg:table-cell" : "px-3"}>
                                             {flexRender(cell.column.columnDef.cell, cell.getContext())}
                                         </TableCell>
                                     ))}
@@ -115,7 +115,7 @@ export function DataTable<TData, TValue>({
                     </TableBody>
                 </Table>
             </div>
-            <div className="flex items-center justify-end space-x-2 py-4">
+            {table.getPageCount() > 1 && <div className="flex items-center justify-end space-x-2 py-4">
                 <Button
                     variant="outline"
                     size="sm"
@@ -132,7 +132,7 @@ export function DataTable<TData, TValue>({
                 >
                     Next
                 </Button>
-            </div>
+            </div>}
         </div>
     )
 }

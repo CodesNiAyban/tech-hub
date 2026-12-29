@@ -2,7 +2,7 @@ import {
     AlertDialog,
     AlertDialogCancel,
     AlertDialogContent,
-    AlertDialogTrigger
+    AlertDialogTitle, AlertDialogTrigger
 } from "@/components/ui/alert-dialog";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Eye, History, Trash } from "lucide-react";
@@ -21,13 +21,14 @@ interface HistoryProps {
 export function HistoryDialog({ userId, limit, courseId, chapterId }: HistoryProps) {
     return (
         <AlertDialog>
-            <Button asChild>
+            <Button variant="ghost" asChild>
                 <AlertDialogTrigger className="flex items-center">
                     Quiz history
                     <History className="h-4 w-4 ml-2" />
                 </AlertDialogTrigger>
             </Button>
-            <AlertDialogContent>
+            <AlertDialogContent aria-describedby={undefined}>
+                <AlertDialogTitle>Quiz history</AlertDialogTitle>
                 <HistoryComponent
                     limit={limit}
                     userId={userId}

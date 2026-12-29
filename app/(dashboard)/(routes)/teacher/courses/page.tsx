@@ -77,7 +77,8 @@ const Courses = async () => {
   return (
     <>
       {courses.length > 0 ? (
-        <div className="p-6 mt-10">
+        <div className="space-y-3">
+          <h1 className="page-heading">Manage courses</h1>
           <DataTable columns={columns} data={data} />
         </div>
       ) : (

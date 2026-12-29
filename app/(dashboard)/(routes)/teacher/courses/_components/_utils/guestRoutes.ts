@@ -1,4 +1,4 @@
-import { BaggageClaim, Brain, Compass, Home, Mail, Settings } from "lucide-react";
+import { CreditCard, Sparkles, Compass, Home, Mail, Settings } from "lucide-react";
 
 export const guestRoutes = [
     {
@@ -12,18 +12,18 @@ export const guestRoutes = [
         href: "/",
     },
     {
-        icon: Brain,
+        icon: Sparkles,
         label: "AI Quiz",
         href: "/ai-quiz",
     },
     {
-        icon: BaggageClaim,
+        icon: CreditCard,
         label: "Pricing",
         href: "/pricing",
     },
     {
         icon: Mail,
-        label: "Announcements",
+        label: "Course updates",
         href: "/mail",
     },
     {

@@ -31,9 +31,10 @@ const Browse = async ({ searchParams }: BrowseProps) => {
         },
     });
 
+    const filters = await searchParams;
     const courses = await getCourses({
         userId: userId,
-        ...await searchParams,
+        ...filters,
     });
 
     const userSubscription = await db.stripeCustomer.findUnique({
@@ -44,8 +45,12 @@ const Browse = async ({ searchParams }: BrowseProps) => {
 
     return (
         <>
-            <div className="mt-10 flex-1 flex flex-col p-3">
+            <div className="space-y-6">
                 <SubscriptionSuccess user={userSubscription} />
+                <div>
+                    <h1 className="page-heading">Explore courses</h1>
+                    <p className="page-subtitle">{filters.title ? `${courses.length} results for "${filters.title}"` : "Pick a subject and start learning at your own pace."}</p>
+                </div>
                 <Categories items={categories} />
                 <CoursesList items={courses} currentUserId={userId} userSubscription={plan(userSubscription) || "null"} />
             </div>

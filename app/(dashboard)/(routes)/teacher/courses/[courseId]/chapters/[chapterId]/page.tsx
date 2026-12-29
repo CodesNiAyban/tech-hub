@@ -56,15 +56,15 @@ const ChapterIdPage = async ({
     const isComplete = requiredFields.every(Boolean);
 
     return (
-        <div className="mt-16 sm:mt-16 md:mt-[56px] lg:mt-[60px]">
+        <div className="space-y-4">
             {!chapter.isPublished && (
                 <Banner
                     variant="warning"
                     label="This chapter is not published and will not be visible in the course"
                 />
             )}
-            <div className="p-6">
-                <div className="flex items-center justify-between">
+            <div className="space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="w-full">
                         <Link
                             href={`/teacher/courses/${params.courseId}`}
@@ -75,13 +75,13 @@ const ChapterIdPage = async ({
                         </Link>
                     </div>
                 </div>
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex flex-col gap-y-2">
-                        <h1 className="text-2xl font-medium">
-                            Course Chapter Creation
+                        <h1 className="page-heading">
+                            Edit lesson
                         </h1>
-                        <span className="text-sm root:text-slate-700">
-                            Complete Required fields to be able to publish {completionText}
+                        <span className="text-sm text-muted-foreground">
+                            Required fields complete {completionText}
                         </span>
                     </div>
                     <ChapterActions
@@ -91,9 +91,9 @@ const ChapterIdPage = async ({
                         isPublished={chapter.isPublished}
                     />
                 </div>
-                <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 mt-6">
+                <div className="grid grid-cols-1 gap-6 xl:grid-cols-2 [&>div]:min-w-0 [&_.border.rounded-md.p-4]:bg-card">
                     <div>
-                        <div className="flexcenter gap-x-2">
+                        <div className="min-w-0 space-y-5">
                             <CustomizeChapter
                                 initialData={chapter}
                                 courseId={params.courseId}
@@ -107,14 +107,14 @@ const ChapterIdPage = async ({
                         </div>
                     </div>
                     <div>
-                        <div className="flexcenter gap-x-2">
+                        <div className="min-w-0 space-y-5">
                             <AddVideo
                                 initialData={chapter}
                                 courseId={params.courseId}
                                 chapterId={params.chapterId}
                             />
                         </div>
-                        <div className="flexcenter gap-x-2">
+                        <div className="min-w-0 space-y-5">
                             <ChapterModule
                                 initialData={chapter}
                                 courseId={params.courseId}

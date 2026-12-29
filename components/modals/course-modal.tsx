@@ -3,21 +3,20 @@ import { CourseEnrollButton } from "@/app/(courses)/course/[courseId]/chapters/[
 import { User } from "@clerk/nextjs/server";
 import { Enrollees, SubscriptionType } from "@prisma/client";
 import axios from "axios";
-import { BadgeX, BookX, Play, UserPlus, XCircle } from "lucide-react";
+import { Play, UserPlus, X } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import { CourseProgress } from "../course-progress";
 import {
     AlertDialog,
-    AlertDialogContent,
+    AlertDialogContent, AlertDialogTitle, AlertDialogDescription,
     AlertDialogTrigger
 } from "../ui/alert-dialog";
 import { Button } from "../ui/button";
-import { Separator } from "../ui/separator";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { UnenrollConfirmModal } from "./unenroll-confirm-modal";
-import { cn } from "@/lib/utils";
+import Link from "next/link";
 import { StarRating } from "../star-rating";
 
 interface CourseModalProps {
@@ -123,9 +122,6 @@ export const CourseModal = ({
 
     const handlePlay = async () => {
         try {
-            const accessible = isPurchased || price === 0 || userSubscription === "PRO" ||
-                userSubscription === "LIFETIME" || chapters.some(c =>
-                    !c.subscription || c.subscription === "null" || c.subscription === userSubscription);
             if (!accessible) {
                 toast.error("A subscription or course purchase is required.");
                 return;
@@ -143,88 +139,42 @@ export const CourseModal = ({
         }
     };
 
-    const handleBuy = () => {
-        console.log("Buy button clicked");
-    };
+    const accessible = isPurchased || price === 0 || userSubscription === "PRO" ||
+                userSubscription === "LIFETIME" || chapters.some(c =>
+                    !c.subscription || c.subscription === "null" || c.subscription === userSubscription);
+    const included = userSubscription === "PRO" || userSubscription === "LIFETIME" ||
+        (userSubscription === "BASIC" && chapters.every(c => c.subscription !== "PRO" && c.subscription !== "LIFETIME"));
 
     return (
         <AlertDialog open={isOpen} onOpenChange={setIsOpen}>
-            <AlertDialogTrigger asChild>
-                {children}
-            </AlertDialogTrigger>
-            <AlertDialogContent className="max-w-lg bg-gray-900 text-white rounded-lg shadow-lg max-h-[80vh] overflow-y-auto">
-                <div className="relative w-full aspect-w-16 aspect-h-9 overflow-hidden">
-                    <Image src={imageUrl} alt={title} width={700} height={400} className="relative rounded-t-lg object-cover" />
-                    <XCircle className=" absolute top-4 right-4 h-6 w-6 text-slate-600" onClick={handleClose} />
-                    <div className="flex absolute bottom-4 left-4">
-                        <Button
-                            onClick={handlePlay}
-                            className={cn(progress !== null && isEnrolled ? "bg-red-600 text-white px-4 py-2 mr-2" :
-                                "bg-blue-600 text-white px-4 py-2 mr-2"
-                            )}
-                            disabled={isSubmitting}
-                            size="sm"
-                        >
-                            {progress !== null && isEnrolled ? <Play className="mr-2 h-4 w-4" /> : <UserPlus className="mr-2 h-4 w-4" />}
-                            {progress !== null && isEnrolled ? "Resume" : "Enroll"}
-                        </Button>
-                        {progress !== null && isEnrolled && (
-                            <UnenrollConfirmModal onConfirm={handleUnenroll}>
-                                <Button size="sm" disabled={isSubmitting} className=" bg-blue-600 text-white px-4 py-2 mr-2">
-                                    <BadgeX className="h-4 w-4 mr-2" />
-                                    Unenroll
-                                </Button>
-                            </UnenrollConfirmModal>
-                        )}
-                        {price > 0 && !isPurchased && (
-                            <CourseEnrollButton
-                                courseId={courseId}
-                                price={price}
-                            />
-                        )}
-                    </div>
+            <AlertDialogTrigger asChild>{children}</AlertDialogTrigger>
+            <AlertDialogContent className="max-h-[90dvh] max-w-lg overflow-auto rounded-2xl p-0">
+                <div className="relative">
+                    <Image src={imageUrl} alt="" width={700} height={400} className="aspect-video w-full object-cover" />
+                    <Button aria-label="Close" variant="secondary" size="icon" className="absolute right-3 top-3 size-9 rounded-full bg-card" onClick={handleClose}><X size={18} /></Button>
                 </div>
-
-                <div className="flex flex-col">
-                    <div className="flex items-center justify-between">
-                        <h3 className="text-2xl font-bold">{title}</h3>
-                        <div className="flex items-center">
-                            <p className="mr-1 text-sm">({totalRatings ? totalRatings : 0})</p>
-                            <StarRating
-                                courseId={courseId}
-                                initialRating={averageRating}
-                                isEnrolled={isPurchased || isEnrolled !== null}
-                            />
-                        </div>
+                <div className="space-y-4 px-6 pb-6 pt-1">
+                    <div>
+                        <AlertDialogTitle className="text-2xl font-semibold">{title}</AlertDialogTitle>
+                        <p className="mt-1 text-sm text-muted-foreground">
+                            {chaptersLength} {chaptersLength === 1 ? "lesson" : "lessons"}{user.username && " by " + user.username}
+                        </p>
                     </div>
-                    <p className="text-sm text-gray-400">Created by: {user.username}</p>
-                    <p className="mt-2 text-gray-300">{description}</p>
-                    <div className="flex items-center mt-2 text-gray-400">
-                        <p className="text-sm">{chaptersLength} {chaptersLength === 1 ? 'Chapter' : 'Chapters'}</p>
-                    </div>
-                    <div className="mb-4">
-                        {progress !== null && isEnrolled && (
-                            <CourseProgress
-                                size="sm"
-                                value={progress}
-                                variant={progress === 100 ? "success" : "default"}
-                            />
-                        )}
-                    </div>
-                    <Separator />
-                    <div className="flex flex-wrap gap-2 mb-2 mt-4">
-                        <p className="text-md text-gray-400">Info on </p>
-                        <p className="text-md font-bold">{title}</p>
-                    </div>
-                    <div className="flex flex-wrap gap-2 mb-1">
-                        <p className="text-xs text-gray-400">Categories:</p>
-                        {categories.map(category => (
-                            <p key={category.id} className="text-xs text">{category.name}</p>
-                        ))}
-                    </div>
-                    <div className="flex flex-wrap gap-2 mb-1">
-                        <p className="text-xs text-gray-400">Created: </p>
-                        <p className="text-xs ">{new Date(createdAt).toLocaleDateString()}</p>
+                    <AlertDialogDescription className="text-sm leading-6 text-muted-foreground">{description}</AlertDialogDescription>
+                    {(isEnrolled || !!totalRatings) && <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                        <StarRating courseId={courseId} initialRating={averageRating} isEnrolled={isPurchased || !!isEnrolled} />
+                        {totalRatings ? "(" + totalRatings + ")" : "Rate this course"}
+                    </div>}
+                    {isEnrolled && <CourseProgress size="sm" value={progress ?? 0} variant={progress === 100 ? "success" : "default"} />}
+                    <div className="flex flex-wrap items-center gap-2 border-t pt-4">
+                        {accessible ? <Button disabled={isSubmitting} onClick={handlePlay} className="flex-1 gap-2">
+                            {isEnrolled ? <Play size={16}/> : <UserPlus size={16}/>}
+                            {isEnrolled ? "Resume" : "Enroll"}
+                        </Button> : <Button asChild className="flex-1"><Link href="/pricing">View plans</Link></Button>}
+                        {price > 0 && !isPurchased && !included && <CourseEnrollButton courseId={courseId} price={price} />}
+                        {isEnrolled && <UnenrollConfirmModal onConfirm={handleUnenroll}>
+                            <Button variant="ghost" className="text-muted-foreground" disabled={isSubmitting}>Unenroll</Button>
+                        </UnenrollConfirmModal>}
                     </div>
                 </div>
             </AlertDialogContent>

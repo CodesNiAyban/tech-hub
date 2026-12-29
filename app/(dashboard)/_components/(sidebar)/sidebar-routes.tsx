@@ -15,7 +15,7 @@ export const SidebarRoutes = () => {
     const routes = isTeacherPage ? teacherRoutes : guestRoutes;
 
     return (
-        <nav className="grid items-start text-sm font-medium lg:px-4">
+        <nav className="grid items-start gap-1 px-3 py-4 text-sm font-medium">
             {routes.map((route) => (
                 <React.Fragment key={route.href}>
                     <SideBarItem
@@ -24,7 +24,7 @@ export const SidebarRoutes = () => {
                         label={route.label}
                         href={route.href}
                     />
-                    {route.label === "AI Quiz" && <Separator className="m-1" />}
+                    {route.label === "AI Quiz" && <Separator className="my-3" />}
                 </React.Fragment>
             ))}
         </nav>

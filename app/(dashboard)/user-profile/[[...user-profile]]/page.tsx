@@ -44,10 +44,11 @@ const UserProfilePage = () => {
     };
 
     return (
-        <div className="flex h-full items-center justify-center p-4 mt-24">
-            <div className="shadow-lg rounded-lg p-6">
+        <div className="mx-auto max-w-4xl space-y-6">
+            <h1 className="page-heading">Account settings</h1>
+            <div className="overflow-x-auto">
                 <UserProfile path="/user-profile" />
-                <div className="flex justify-end mt-4">
+                <div className="mt-8 flex justify-end border-t pt-5">
                     <ConfirmModal
                         onConfirm={handleDeleteAccount}
                     >

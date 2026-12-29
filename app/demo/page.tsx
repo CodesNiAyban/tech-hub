@@ -1,8 +1,9 @@
 "use client";
 
+import { Logo } from "@/components/logo";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, BookOpen, Check, RotateCcw } from "lucide-react";
+import { ArrowRight, Check, RotateCcw } from "lucide-react";
 import sample from "./sample.json";
 
 const notes = [
@@ -20,20 +21,20 @@ export default function Demo() {
   const action = "flex items-center justify-center gap-2 rounded-xl bg-orange-400 px-5 py-3 font-semibold text-slate-950 hover:bg-orange-300";
 
   return (
-    <main className="min-h-screen bg-slate-950 px-5 pb-12 text-slate-100">
-      <header className="mx-auto flex max-w-5xl items-center justify-between border-b border-slate-800 py-6">
-        <Link href="/" className="flex items-center gap-2 text-xl font-bold"><BookOpen className="text-orange-400" />TechHub</Link>
+    <main className="min-h-screen bg-background px-5 pb-12 text-foreground">
+      <header className="mx-auto flex max-w-5xl items-center justify-between border-b py-6">
+        <Logo />
         <Link className="text-sm hover:underline" href="/sign-in">Sign in &rarr;</Link>
       </header>
-      <div className="mx-auto grid max-w-5xl gap-8 py-10 md:grid-cols-[2fr_3fr] md:py-20">
-        <section className="md:pt-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-orange-400">Sample lesson / Databases</p>
+      <div className="mx-auto grid grid-cols-1 max-w-5xl gap-8 py-10 md:grid-cols-[2fr_3fr] md:py-20">
+        <section className="min-w-0 md:pt-8">
+          <p className="text-xs font-semibold uppercase tracking-widest text-orange-700">Sample lesson / Databases</p>
           <h1 className="my-4 text-4xl font-bold tracking-tight">SQL essentials</h1>
-          <p className="max-w-sm leading-7 text-slate-300">Find the names of students who passed, starting with the highest score. Which part of this query does each job?</p>
-          <pre className="mt-6 rounded-xl border border-slate-800 bg-slate-900 p-5 text-sm leading-7"><span className="text-orange-300">SELECT</span> name{"\n"}<span className="text-orange-300">FROM</span> students{"\n"}<span className="text-orange-300">WHERE</span> score &gt;= 75{"\n"}<span className="text-orange-300">ORDER BY</span> score DESC;</pre>
-          <p className="mt-5 text-sm leading-6 text-slate-400">This demo uses a saved AI-generated quiz. Your answers stay in this tab.</p>
+          <p className="max-w-sm leading-7 text-muted-foreground">Find the names of students who passed, starting with the highest score. Which part of this query does each job?</p>
+          <pre className="mt-6 overflow-auto rounded-xl border bg-stone-900 text-stone-100 p-5 text-sm leading-7"><span className="text-orange-300">SELECT</span> name{"\n"}<span className="text-orange-300">FROM</span> students{"\n"}<span className="text-orange-300">WHERE</span> score &gt;= 75{"\n"}<span className="text-orange-300">ORDER BY</span> score DESC;</pre>
+          <p className="mt-5 text-sm leading-6 text-muted-foreground">This demo uses a saved AI-generated quiz. Your answers stay in this tab.</p>
         </section>
-        <section aria-live="polite" className="rounded-3xl bg-white p-6 text-slate-950 sm:p-9">
+        <section aria-live="polite" className="surface p-6 sm:p-9">
           {item ? <>
             <div className="flex justify-between text-sm font-semibold text-slate-600"><span>Question {index + 1} of {sample.length}</span><span>{score} correct</span></div>
             <div className="my-5 flex gap-2">{sample.map((q, i) => <div key={q.question} className={`h-1.5 flex-1 rounded-full ${i <= index ? "bg-orange-400" : "bg-slate-200"}`}/>)}</div>

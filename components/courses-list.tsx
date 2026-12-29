@@ -19,9 +19,9 @@ export const CoursesList = async ({ items, userSubscription, currentUserId }: Co
 
 
     return (
-        <div className="flex-1 flex flex-col p-3">
+        <div className="flex flex-col">
             {items.length > 0 ? (
-                <div className="grid sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 gap-4">
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
                     {items.map(async (item) => {
                         // Check if the current user has purchased this course
                         const isPurchased = item.purchases?.some(purchase => purchase.userId === currentUserId);
@@ -58,13 +58,13 @@ export const CoursesList = async ({ items, userSubscription, currentUserId }: Co
                 </div>
             ) : (
                 <div
-                    className="flex flex-1 flex-col items-center justify-center rounded-lg h-screen w-full border border-dashed shadow-sm p-80"
+                    className="flex flex-1 flex-col items-center justify-center rounded-2xl border border-dashed px-4 py-16"
                     x-chunk="dashboard-02-chunk-1"
                 >
                     <div className="flex flex-col items-center gap-1 text-center">
                         <h3 className="text-2xl font-bold tracking-tight">No Courses Found</h3>
                         <p className="text-sm text-muted-foreground">
-                            Please try to search another keyword or click a category.
+                            Try another topic or <a className="underline" href="/">browse all courses</a>.
                         </p>
                     </div>
                 </div>

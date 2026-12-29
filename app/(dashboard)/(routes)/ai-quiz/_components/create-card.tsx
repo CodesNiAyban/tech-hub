@@ -51,7 +51,7 @@ export const CreateQuiz = ({ topic }: CreateQuizProps) => {
             topic: topic || "",
             type: "mcq",
             amount: 3,
-            level: "HARDCORE",
+            level: "Easy",
         },
     });
 
@@ -86,18 +86,18 @@ export const CreateQuiz = ({ topic }: CreateQuizProps) => {
     }
 
     return (
-        <div className="overflow-auto">
+        <div>
             <CardHeader>
-                <CardTitle className="text-2xl font-bold">Quiz Creation</CardTitle>
+                <CardTitle className="text-2xl font-bold">Create a quiz</CardTitle>
                 <CardDescription>
-                    Create a new quiz with the options below.
+                    Choose a format, topic and difficulty.
                 </CardDescription>
                 <div className="flex justify-between">
                     <Button
                         variant={
                             createForm.getValues("type") === "mcq" ? "default" : "secondary"
                         }
-                        className="w-1/2 rounded-none rounded-l-lg"
+                        className="w-1/2 px-1 text-xs sm:text-sm rounded-none rounded-l-lg"
                         onClick={() => {
                             createForm.setValue("type", "mcq");
                         }}
@@ -112,7 +112,7 @@ export const CreateQuiz = ({ topic }: CreateQuizProps) => {
                                 ? "default"
                                 : "secondary"
                         }
-                        className="w-1/2 rounded-none rounded-r-lg"
+                        className="w-1/2 px-1 text-xs sm:text-sm rounded-none rounded-r-lg"
                         onClick={() => createForm.setValue("type", "open_ended")}
                         type="button"
                     >
@@ -122,7 +122,7 @@ export const CreateQuiz = ({ topic }: CreateQuizProps) => {
             </CardHeader>
             <CardContent>
                 <Form {...createForm}>
-                    <form onSubmit={createForm.handleSubmit(onSubmit)} className="space-y-8">
+                    <form onSubmit={createForm.handleSubmit(onSubmit)} className="space-y-4">
                         <FormField
                             control={createForm.control}
                             name="topic"
@@ -130,12 +130,8 @@ export const CreateQuiz = ({ topic }: CreateQuizProps) => {
                                 <FormItem>
                                     <FormLabel>Topic</FormLabel>
                                     <FormControl>
-                                        <Input placeholder="Enter a topic" {...field} />
+                                        <Input placeholder="e.g. SQL joins" {...field} />
                                     </FormControl>
-                                    <FormDescription>
-                                        Please provide any topic you would like to be quizzed on
-                                        here.
-                                    </FormDescription>
                                     <FormMessage />
                                 </FormItem>
                             )}
@@ -145,7 +141,7 @@ export const CreateQuiz = ({ topic }: CreateQuizProps) => {
                             name="amount"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Number of Questions</FormLabel>
+                                    <FormLabel>Questions (1 to 10)</FormLabel>
                                     <FormControl>
                                         <Input
                                             placeholder="How many questions?"
@@ -158,10 +154,6 @@ export const CreateQuiz = ({ topic }: CreateQuizProps) => {
                                             max={10}
                                         />
                                     </FormControl>
-                                    <FormDescription>
-                                        You can choose how many questions you would like to be
-                                        quizzed on here.
-                                    </FormDescription>
                                     <FormMessage />
                                 </FormItem>
                             )}
@@ -184,26 +176,22 @@ export const CreateQuiz = ({ topic }: CreateQuizProps) => {
                                                 <SelectItem value="Easy">Easy</SelectItem>
                                                 <SelectItem value="Medium">Medium</SelectItem>
                                                 <SelectItem value="Hard">Hard</SelectItem>
-                                                <SelectItem value="HARDCORE">HARDCORE</SelectItem>
+                                                <SelectItem value="HARDCORE">Expert</SelectItem>
                                             </SelectContent>
                                         </Select>
                                     </FormControl>
-                                    <FormDescription>
-                                        You can choose the level you would like to be
-                                        quizzed on here.
-                                    </FormDescription>
                                     <FormMessage />
                                 </FormItem>
                             )}
                         />
                         <div className="flex justify-between">
                             <AlertDialogCancel asChild>
-                                <Button variant="outline">
+                                <Button variant="outline" type="button">
                                     Cancel
                                 </Button>
                             </AlertDialogCancel>
                             <Button disabled={isPending} type="submit" className="justify-end">
-                                Submit
+                                Generate quiz
                             </Button>
                         </div>
                     </form>

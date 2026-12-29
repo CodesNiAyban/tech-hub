@@ -23,8 +23,9 @@ interface ExtendedCourse extends Course {
 export const columns: ColumnDef<ExtendedCourse >[] = [
   {
     accessorKey: "title",
+    cell: ({ row }) => <Link className="font-medium hover:underline" href={`/teacher/courses/${row.original.id}`}>{row.original.title}</Link>,
     header: ({ column }) => (
-      <Button variant="ghost" onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}>
+      <Button className="-ml-3 px-3" variant="ghost" onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}>
         Title
         <ArrowUpDown className="ml-2 h-4 w-4" />
       </Button>
@@ -33,7 +34,7 @@ export const columns: ColumnDef<ExtendedCourse >[] = [
   {
     accessorKey: "price",
     header: ({ column }) => (
-      <Button variant="ghost" onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}>
+      <Button className="-ml-3 px-3" variant="ghost" onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}>
         Price
         <ArrowUpDown className="ml-2 h-4 w-4" />
       </Button>
@@ -46,40 +47,40 @@ export const columns: ColumnDef<ExtendedCourse >[] = [
   {
     accessorKey: "isPublished",
     header: ({ column }) => (
-      <Button variant="ghost" onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}>
+      <Button className="-ml-3 px-3" variant="ghost" onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}>
         Published
         <ArrowUpDown className="ml-2 h-4 w-4" />
       </Button>
     ),
     cell: ({ row }) => {
       const isPublished = row.getValue("isPublished") || false;
-      return <Badge variant={isPublished ? "success" : "yellow"}>{isPublished ? "Published" : "Draft"}</Badge>;
+      return <Badge variant="secondary" className={isPublished ? "bg-emerald-50 text-emerald-800 hover:bg-emerald-50" : ""}>{isPublished ? "Published" : "Draft"}</Badge>;
     },
   },
   {
-    accessorKey: "purchases",
+    id: "purchases", accessorFn: course => course.purchases.length,
     header: ({ column }) => (
-      <Button variant="ghost" onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}>
+      <Button className="-ml-3 px-3" variant="ghost" onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}>
         Purchases
         <ArrowUpDown className="ml-2 h-4 w-4" />
       </Button>
     ),
     cell: ({ row }) => {
       const purchases = row.original.purchases;
-      return <div>{purchases.length} Purchases</div>;
+      return <div>{purchases.length}</div>;
     },
   },
   {
-    accessorKey: "chapters",
+    accessorKey: "userCount",
     header: ({ column }) => (
-      <Button variant="ghost" onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}>
-        Enrolled Users
+      <Button className="-ml-3 px-3" variant="ghost" onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}>
+        Students
         <ArrowUpDown className="ml-2 h-4 w-4" />
       </Button>
     ),
     cell: ({ row }) => {
       const enrolledUser = row.original;
-      return <div>{enrolledUser.userCount} Users</div>;
+      return <div>{enrolledUser.userCount}</div>;
     },
   },
   {
@@ -92,7 +93,7 @@ export const columns: ColumnDef<ExtendedCourse >[] = [
         course.title,
         course.description,
         course.imageUrl,
-        course.price,
+        course.price != null,
         course.categories.length > 0,
         course.chapters.some((chapter) => chapter.isPublished),
       ];
@@ -101,7 +102,7 @@ export const columns: ColumnDef<ExtendedCourse >[] = [
 
       return (
         <DropdownMenu>
-          <Button variant="ghost" className="h-4 w-8 p-0" asChild>
+          <Button variant="ghost" className="h-9 w-9 p-0" asChild>
             <DropdownMenuTrigger>
               <span className="sr-only">Open menu</span>
               <MoreHorizontal className="h-4 w-4" />

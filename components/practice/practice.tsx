@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronRight, Clock3, Database, Dices, Loader2, Sparkles, Timer, Zap } from "lucide-react";
+import { ArrowRight, ChevronRight, Database, Dices, Loader2, Sparkles, Timer, Zap } from "lucide-react";
 import { SiJavascript, SiPython, SiReact } from "react-icons/si";
 
 import { Button } from "@/components/ui/button";
@@ -92,21 +92,21 @@ export function Practice() {
   }
 
   return (
-    <div className="mt-6 grid items-start gap-5 lg:grid-cols-[1.55fr_1fr]">
+    <div className="mt-2 grid items-stretch gap-5 lg:grid-cols-[1.45fr_1fr]">
       <Card ref={panel} tabIndex={-1} className="min-w-0 scroll-mt-4 rounded-3xl border-stone-200 p-5 outline-none sm:p-7">
         {quiz ? <Player key={quiz === latest ? "latest" : quiz.title} quiz={quiz} close={() => show(null)} /> :
           <form onSubmit={generate}>
             <div className="flex items-center gap-2.5">
               <Sparkles className="text-orange-500" size={23}/>
-              <h2 className="text-xl font-bold tracking-tight">AI quiz generator</h2>
+              <h2 className="text-xl font-bold tracking-tight">Create a quiz</h2>
             </div>
-            <p className="mt-1.5 text-sm text-stone-600">Pick a topic and try 3 multiple-choice questions.</p>
+            <p className="mt-1.5 text-sm text-stone-600">Try three multiple-choice questions on a topic you choose.</p>
             <fieldset disabled={pending} className="mt-6">
               <label className="text-sm font-semibold" htmlFor="topic">Topic</label>
               <div className="relative mt-2">
                 <Input id="topic" value={topic} minLength={2} maxLength={64} required autoComplete="off"
                   onChange={e => { setTopic(e.target.value); setError(""); }}
-                  placeholder="e.g. JavaScript closures" className="h-12 rounded-xl border-stone-300 pl-4 pr-12 text-base focus-visible:ring-orange-400"/>
+                  placeholder="e.g. JavaScript closures" className="h-12 rounded-xl border-stone-300 bg-white pl-4 pr-12 text-base focus-visible:ring-orange-400"/>
                 <Button aria-label="Suggest a topic" title="Suggest a topic" type="button" size="icon" variant="ghost" className="absolute right-1 top-1 text-stone-500"
                   onClick={() => {
                     const choices = suggestions.filter(t => t !== topic);
@@ -121,9 +121,9 @@ export function Practice() {
                 {["Easy", "Medium", "Hard"].map((name, i) => (
                   <button key={name} type="button" onClick={() => setLevel(name)} aria-pressed={level === name}
                     className={cn("flex h-11 items-center justify-center gap-2 rounded-xl border text-sm font-medium hover:bg-stone-50",
-                      level === name && "border-orange-400 bg-orange-50 ring-1 ring-inset ring-orange-400 hover:bg-orange-50")}>
+                      level === name && "border-stone-900 bg-stone-900 text-white hover:bg-stone-800")}>
                     <span className="hidden items-end gap-0.5 min-[390px]:flex" aria-hidden="true">
-                      {[0, 1, 2].map(bar => <span key={bar} className={cn("w-1 rounded-sm", bar > i ? "bg-stone-200" : ["bg-emerald-600", "bg-orange-500", "bg-rose-500"][i])}
+                      {[0, 1, 2].map(bar => <span key={bar} className={cn("w-1 rounded-sm", bar > i ? (level === name ? "bg-stone-600" : "bg-stone-200") : ["bg-emerald-600", "bg-orange-500", "bg-rose-500"][i])}
                         style={{height: 6 + bar * 4}}/>)}
                     </span>{name}
                   </button>
@@ -131,33 +131,31 @@ export function Practice() {
               </div>
             </fieldset>
             <Button disabled={pending || remaining > 0 || topic.trim().length < 2}
-              className="mt-6 h-12 w-full gap-2 rounded-xl text-base font-semibold text-black disabled:opacity-70">
+              className="mt-6 h-12 w-full gap-2 rounded-xl text-[15px] font-semibold disabled:opacity-70">
               {pending ? <><Loader2 size={18} className="animate-spin"/>Generating quiz…</> :
                 remaining ? <><Timer size={18}/>Next quiz in {clock(remaining)}</> :
                   <>Generate quiz <ArrowRight size={18}/></>}
             </Button>
             {error && <p role="alert" className="mt-3 text-sm text-red-700">{error}</p>}
             {latest && <Button type="button" variant="outline" className="mt-3 w-full rounded-xl" onClick={() => show(latest)}>Replay your last quiz</Button>}
-            <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-stone-600">
-              <Clock3 size={13}/>5 min cooldown · 5 per day per IP
-            </p>
+            {remaining > 0 && <p className="mt-3 text-center text-sm text-muted-foreground">Try a practice set while you wait.</p>}
           </form>}
       </Card>
-      <Card className="rounded-3xl border-stone-200 p-5 sm:p-7">
+      <Card className="rounded-2xl p-5 sm:p-7">
         <div className="flex items-center gap-2.5"><Zap size={22} className="fill-orange-400 text-orange-500"/>
-          <h2 className="text-xl font-bold tracking-tight">Ready to play</h2>
+          <h2 className="text-xl font-bold tracking-tight">Quick practice</h2>
         </div>
-        <p className="mt-1.5 text-sm text-stone-600">Choose a quiz and see how you do.</p>
-        <div className="mt-3.5 divide-y divide-stone-100">
+        <p className="mt-1.5 text-sm text-stone-600">Pick a set and start right away.</p>
+        <div className="mt-4 divide-y divide-stone-100">
           {presets.map((preset, i) => {
             const { Icon, color } = icons[i];
             return <button key={preset.title} disabled={pending || quiz === preset} onClick={() => show(preset)}
-              className="group flex w-full items-center gap-3 py-3 text-left disabled:opacity-60">
+              className="group flex w-full items-center gap-3 py-2.5 text-left disabled:opacity-60">
               <span className={cn("flex h-11 w-11 items-center justify-center rounded-xl", color)}><Icon size={23}/></span>
-              <span className="text-sm font-semibold group-hover:underline">{preset.title}
+              <span className="text-sm font-semibold group-hover:text-orange-700">{preset.title}
                 <span className="mt-0.5 block text-xs font-normal text-stone-500">3 questions</span>
               </span>
-              <ChevronRight className="ml-auto text-stone-400 group-hover:text-black" size={18}/>
+              <ChevronRight className="ml-auto text-stone-400 transition-transform group-hover:translate-x-1 group-hover:text-black" size={18}/>
             </button>;
           })}
         </div>
